@@ -14,6 +14,13 @@
   padding: var(--el-main-padding, 20px);
   min-height: 0;
 }
+.element-content[data-inset='compact'] {
+  padding: var(--element-space-sm, 0.5rem);
+}
+.element-content[data-inset='spacious'] {
+  /* The native padding token can hold a shorthand with multiple values. */
+  padding: var(--element-content-padding-spacious, calc(20px + 0.5rem));
+}
 .element-content[data-inset='none'] {
   padding: 0;
 }

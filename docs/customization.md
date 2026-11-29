@@ -28,6 +28,22 @@ not guarantee that every component uses those tokens for every part.
 The backend supplies document typography, including popups outside UiApp. For an
 application font, set `--uninterface-font-family` after the default import and supply any additional assets. This updates ordinary content and native font tokens together. The stable stylesheet maps the application override to both document and component typography; no font import is needed for an application-owned stack.
 
+## Content insets
+
+Set the ordinary and spacious padding tokens together in the application
+stylesheet when customizing the ordinary inset. This example adds 8px on
+each side for spacious content.
+
+```css
+:root {
+  --el-main-padding: 20px 32px;
+  --element-content-padding-spacious: 28px 40px;
+}
+```
+
+Both variables accept CSS padding shorthand. Keep spacious padding larger
+than ordinary padding on each side. See [content inset defaults](presentation.md#content-insets).
+
 ## Palettes and dark appearance
 
 Element Plus exposes CSS variables for semantic palettes, text, surfaces,

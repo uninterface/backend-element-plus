@@ -20,6 +20,10 @@ const openFeedback = createBrowserFixture(
   build,
   new URL('./fixtures/feedback-actions.ts', import.meta.url),
 )
+const openContentInsets = createBrowserFixture(
+  build,
+  new URL('./fixtures/content-insets.ts', import.meta.url),
+)
 
 type ProgressPage = Window & {
   Fixture: { mount: typeof mountProgress }
@@ -29,6 +33,44 @@ type SurfacesPage = Window & {
   Fixture: { mount: typeof mountSurfaces }
   fixture: Awaited<ReturnType<typeof mountSurfaces>>
 }
+
+test('spacious content supports independent theme padding shorthands', async ({
+  page,
+}) => {
+  await openContentInsets(page)
+  const ordinary = page.getByTestId('ordinary')
+  const spacious = page.getByTestId('spacious')
+  const region = page.getByRole('region', { name: 'Spacious scroll region' })
+
+  await page.addStyleTag({ content: ':root { font-size: 16px; }' })
+  await expect(ordinary).toHaveCSS('padding', '20px')
+  await expect(spacious).toHaveCSS('padding', '28px')
+  await expect(region).toHaveCSS('padding', '28px')
+
+  await page.addStyleTag({
+    content: ':root { --el-main-padding: 20px 32px; }',
+  })
+  await expect(ordinary).toHaveCSS('padding', '20px 32px')
+  await expect(spacious).toHaveCSS('padding', '28px')
+  await expect(region).toHaveCSS('padding', '28px')
+
+  for (const [normal, larger] of [
+    ['20px 32px', '28px 40px'],
+    ['16px 24px 32px 40px', '24px 32px 40px 48px'],
+  ]) {
+    await page.addStyleTag({
+      content: `:root {
+        --el-main-padding: ${normal};
+        --element-content-padding-spacious: ${larger};
+      }`,
+    })
+    await expect(ordinary).toHaveCSS('padding', normal)
+    await expect(spacious).toHaveCSS('padding', larger)
+    await expect(region).toHaveCSS('padding', larger)
+    await expect(region).toHaveCSS('height', '220px')
+    await expect(region).toHaveCSS('overflow-y', 'auto')
+  }
+})
 
 test('progress colors use the native semantic palette', async ({ page }) => {
   await openProgress(page)

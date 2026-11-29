@@ -10,6 +10,21 @@ A UiField directly occupying a UiTable cell uses the native table insets instead
 
 The same private cell-content part middle-aligns a direct button host, retaining ElButton's native inline treatment through the announcement wrapper without additional baseline space. Caption-baseline layouts outside that direct cell composition are unchanged. Browser verification uses a standards-mode document and checks actual editor, output, button and artwork centers, including hover and different fonts.
 
+## Content insets
+
+Ordinary `UiContent` uses Element Plus's `--el-main-padding` with a `20px`
+fallback. Compact uses the reusable `--element-space-sm` theme value, which
+defaults to `0.5rem`. Spacious uses `--element-content-padding-spacious`
+with a fallback of `calc(20px + 0.5rem)`, which is 28px at a 16px root font
+size. The ordinary and spacious tokens each accept CSS padding shorthand.
+See [content inset customization](customization.md#content-insets) for a
+paired override.
+
+`inset="compact"` requires `content.inset.compact.v1` and
+`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
+all sides in static and scrolling content. Keep the presets in ascending
+order on each side and leave room for visible control focus.
+
 ## Content wrapping in narrow regions
 
 UiContent allows an otherwise unbreakable word to wrap when it exceeds the available line width (`overflow-wrap: break-word`). This includes bare text and inline spans, independently of an enclosing card or paragraph. Ordinary word boundaries remain preferred; explicit descendant whitespace/wrapping rules retain ownership. The adapter supplies this default without author-side CSS, and without changing content insets or resize shares. Bootstrap's native card already provides equivalent inherited wrapping; UiContent also supplies it outside cards.
@@ -40,7 +55,7 @@ This is document-wide styling: body typography, font inheritance for text inputs
 | Navbar | A wrapping navigation shell using Element menu spacing/surface tokens. Its horizontal minimum block size uses `--el-menu-horizontal-height` (native default 60px), including ordinary-link and brand-only content; taller/wrapped content grows. Element has no corresponding generic brand/navigation/actions component; no fixed header height or app-layout service is imposed. |
 | Layout and flow | Keyed grid/flex allocations with native ElSpace's small spacing (8px). ElSpace's positional child wrapping cannot guarantee keyed child identity; ElRow/ElCol do not express arbitrary shares. |
 | Regions and hosting | Direct allocation and grouped scrolling. ElContainer/Header/Main/Footer introduce fixed default heights, insets, landmarks or independent overflow that do not implement the same contract. |
-| Content | An inset wrapper using `--el-main-padding` (20px by default), without ElMain's landmark, flex growth or overflow ownership. |
+| Content | An inset wrapper with [theme-owned padding presets](#content-insets). A named, bounded scroll region owns its overflow when scrolling is requested. |
 | Application context | createUiApplication consumes the integration descriptor and installs ElConfigProvider with the committed native locale. Business components need no provider wrapper. |
 
 ## Presentation policies
