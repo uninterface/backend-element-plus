@@ -24,6 +24,10 @@ const openContentInsets = createBrowserFixture(
   build,
   new URL('./fixtures/content-insets.ts', import.meta.url),
 )
+const openBadges = createBrowserFixture(
+  build,
+  new URL('./fixtures/badge-sizes.ts', import.meta.url),
+)
 
 type ProgressPage = Window & {
   Fixture: { mount: typeof mountProgress }
@@ -32,6 +36,79 @@ type ProgressPage = Window & {
 type SurfacesPage = Window & {
   Fixture: { mount: typeof mountSurfaces }
   fixture: Awaited<ReturnType<typeof mountSurfaces>>
+}
+
+function badgeGeometry(badge: Locator) {
+  return badge.evaluate((node) => {
+    const { height, width } = node.getBoundingClientRect()
+    const { paddingInlineStart } = getComputedStyle(node)
+    return { height, width, paddingInlineStart }
+  })
+}
+
+test('badge size follows the strategy while preserving caller data attributes', async ({
+  page,
+}) => {
+  await openBadges(page)
+  const reference = page.getByTestId('reference')
+  const authored = page.getByTestId('authored')
+  await expect(authored).toHaveAttribute('data-badge-size', 'small')
+  const ordinary = await badgeGeometry(reference)
+  expect(await badgeGeometry(authored)).toEqual(ordinary)
+
+  await page.getByRole('button', { name: 'Use large' }).click()
+  const large = await badgeGeometry(reference)
+  expect(large.height).toBeGreaterThan(ordinary.height)
+  expect(await badgeGeometry(authored)).toEqual(large)
+  await expect(authored).toHaveAttribute('data-badge-size', 'small')
+
+  await page.getByRole('button', { name: 'Use configured size' }).click()
+  expect(await badgeGeometry(authored)).toEqual(ordinary)
+  await expect(authored).toHaveAttribute('data-badge-size', 'small')
+})
+
+for (const size of ['small', 'large']) {
+  test(`badge keeps the configured ${size} size when the field strategy is blocked`, async ({
+    page,
+  }) => {
+    await openBadges(page, { size })
+    const ordinaryField = page.getByTestId('ordinary-field')
+    const sizedField = page.getByTestId('strategy-sized-field')
+    await expect(ordinaryField).toHaveText('Waiting')
+    const configured = await badgeGeometry(ordinaryField)
+    const zero = await badgeGeometry(page.getByTestId('explicit-zero'))
+    expect(configured.paddingInlineStart).not.toBe(zero.paddingInlineStart)
+    expect(await badgeGeometry(sizedField)).toEqual(configured)
+  })
+}
+
+for (const [formSize, size] of [
+  ['small', 'large'],
+  ['large', 'small'],
+] as const) {
+  test(`a blocked badge keeps the native form's ${formSize} size over the global ${size} size`, async ({
+    page,
+  }) => {
+    await openBadges(page, { formSize, size })
+    const badge = page.getByTestId('native-form-badge')
+    const toggle = page.getByRole('button', {
+      name: 'Toggle field size strategy',
+    })
+    const field = page.getByTestId('native-form').locator('.el-form-item')
+    const appliedSize = new RegExp(`el-form-item--${size}\\b`)
+    await expect(badge).toHaveText('Waiting')
+    const original = await badgeGeometry(badge)
+    const global = await badgeGeometry(page.getByTestId('reference'))
+    expect(original.paddingInlineStart).not.toBe(global.paddingInlineStart)
+
+    await toggle.click()
+    await expect(field).toHaveClass(appliedSize)
+    expect(await badgeGeometry(badge)).toEqual(original)
+
+    await toggle.click()
+    await expect(field).not.toHaveClass(appliedSize)
+    expect(await badgeGeometry(badge)).toEqual(original)
+  })
 }
 
 test('spacious content supports independent theme padding shorthands', async ({

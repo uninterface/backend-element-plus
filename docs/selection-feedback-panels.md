@@ -10,6 +10,8 @@ The popup keeps its choices inside the owning modal's interaction scope. Selecte
 
 UiNotice and UiBadge use Element Plus alert surface classes and ElTag. Severity never forces announcement: core supplies explicit off/polite/assertive policy. Badges are passive textual labels, not action chips or live counters.
 
+UiBadge supports `badge.v2` and `badge.v1`. The default is ElTag's light effect. Explicit filled, soft and outline map to dark, light and plain. Soft retains the native tinted border.
+
 `UiIndicator` supplies `indicator.v1` with inline and attached dots and counts. The adapter uses Element Plus badge styles on a span. This preserves phrasing markup and provides logical corners for both dots and counts.
 
 UiKeyValueList/Item render dl/dt/dd with a two-column desktop arrangement and stacked labels/values below 40rem. Rich values remain opaque; business code supplies Intl formatting, empty/redacted wording and access policy. Exact spacing, typography and native theme colors are adapter presentation. Ordinary content needs no consumer stylesheet. Application-owned configuration and styles from the existing customization guide also cover these surfaces; there are no new business presentation knobs.
