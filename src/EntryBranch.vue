@@ -26,6 +26,8 @@
   } from 'element-plus'
   import { ArrowRight } from '@element-plus/icons-vue'
   import {
+    UiNavEntryEnd,
+    useUiNavEntryEnd,
     useUiMenuPopup,
     useUiMenuIconColumn,
     type UiEntryViewNode,
@@ -56,6 +58,20 @@
     }): any
   }>()
   const presentation = inject(menuPresentationKey)!
+  const entryEnd = useUiNavEntryEnd()
+  const renderEnd = computed(() =>
+    presentation.persistent() ? entryEnd() : undefined,
+  )
+  function leafDescribedBy(description: string | undefined, index: number) {
+    return (
+      [
+        description ? `${id}-description-${index}` : '',
+        renderEnd.value ? `${id}-end-${index}` : '',
+      ]
+        .filter(Boolean)
+        .join(' ') || undefined
+    )
+  }
   const parentCheckColumn = inject(commandCheckColumnKey, undefined)
   function hasCheck(entries: readonly UiEntryViewNode[]): boolean {
     return entries.some(
@@ -359,9 +375,7 @@
       :aria-checked="node.selectionMode ? Boolean(node.selected) : undefined"
       :aria-current="node.current ? 'page' : undefined"
       :data-entry-key="node.entry.key"
-      :aria-describedby="
-        node.entry.description ? `${id}-description-${index}` : undefined
-      "
+      :aria-describedby="leafDescribedBy(node.entry.description, index)"
     >
       <!-- The navigation surface owns hover/focus hints, including Escape and
            overlay containment. A native title slot would add a second tooltip. -->
@@ -377,6 +391,12 @@
         :icon-column="iconColumn"
         :rail="presentation.rail() && parentKey === undefined"
         :description-id="`${id}-description-${index}`"
+        :link-label="presentation.persistent() ? node.entry.label : undefined"
+        :link-described-by="
+          presentation.persistent()
+            ? leafDescribedBy(node.entry.description, index)
+            : undefined
+        "
         :href="
           presentation.navigation && !node.entry.disabled
             ? node.entry.href
@@ -384,6 +404,16 @@
         "
         @navigate="presentation.link(node.entry.key, $event)"
       >
+        <template
+          v-if="renderEnd"
+          #end
+        >
+          <UiNavEntryEnd
+            :id="`${id}-end-${index}`"
+            :entry="node.entry"
+            :render-end="renderEnd"
+          />
+        </template>
         <template #entry="scope">
           <slot
             name="entry"

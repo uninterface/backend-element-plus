@@ -3569,3 +3569,27 @@ body,
     margin-inline-start: 32.5%;
   }
 }
+
+/* A leaf's supplemental content stays inside its navigation target. */
+.element-plus-navigation-surface .ui-nav-entry-end {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.element-plus-navigation-surface .ui-nav-entry-end:empty {
+  display: none;
+}
+.element-plus-navigation-surface
+  :is(.element-entry-content, .element-entry-link):has(
+    > .ui-nav-entry-end:not(:empty)
+  ) {
+  flex: 1;
+}
+.element-plus-navigation-surface
+  :is(.element-entry-content, .element-entry-link):has(
+    > .ui-nav-entry-end:not(:empty)
+  )
+  > .element-entry-copy {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

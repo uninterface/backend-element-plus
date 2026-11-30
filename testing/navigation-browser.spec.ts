@@ -8,9 +8,32 @@ const openFixture = createBrowserFixture(
   build,
   new URL('./fixtures/travel-navigation-browser.ts', import.meta.url),
 )
+const openEndSlotFixture = createBrowserFixture(
+  build,
+  new URL('./fixtures/navigation-end-browser.ts', import.meta.url),
+)
 
 test.afterEach(async ({ page }, info) => {
   await attachMenuDiagnostics(page, info)
+})
+
+test('the persistent menu keeps the native link name stable as end content changes', async ({
+  page,
+}) => {
+  await openEndSlotFixture(page)
+  const item = page.getByRole('menuitem', { name: 'Reports', exact: true })
+  const link = item.getByRole('link', { name: 'Reports', exact: true })
+  await expect(link).toHaveAttribute('href', '#reports')
+  await expect(link).toHaveAccessibleDescription('Published reports 3 new')
+
+  await link.getByText('3 new', { exact: true }).click()
+  await expect(page).toHaveURL(/#reports$/)
+  await expect(item).toHaveAttribute('aria-current', 'page')
+  await expect(link).toHaveAccessibleDescription('Published reports')
+  await expect(link.getByText('3 new', { exact: true })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'Remove end slot' }).click()
+  await expect(link).toHaveAccessibleDescription('Published reports')
 })
 
 test('Element navigation aligns its header and keeps labelled/icon flyouts operable', async ({

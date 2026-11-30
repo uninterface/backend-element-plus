@@ -2,6 +2,7 @@
   import type { UiEntryViewNode } from '@uninterface/uninterface/backend'
   type Entry = Exclude<UiEntryViewNode['entry'], { kind: 'separator' }>
   defineSlots<{
+    end?: () => unknown
     entry?: (props: { entry: Entry }) => unknown
     icon?: (props: {
       entry: Entry
@@ -14,14 +15,20 @@
     rail?: boolean
     iconColumn?: boolean
     descriptionId?: string
+    linkLabel?: string
+    linkDescribedBy?: string
   }>()
   defineEmits<{ navigate: [event: MouseEvent] }>()
 </script>
 <template>
+  <!-- The nested anchor is exposed alongside the native menu item. Give it
+    its own name and description so supplemental text stays out of its name. -->
   <component
     :is="href ? 'a' : 'div'"
     :href="href"
     :tabindex="href ? -1 : undefined"
+    :aria-label="href ? linkLabel : undefined"
+    :aria-describedby="href ? linkDescribedBy : undefined"
     :class="[
       href ? 'element-entry-link' : 'element-entry-content',
       { 'element-entry-rail': rail },
@@ -64,6 +71,7 @@
         {{ entry.description }}
       </small>
     </span>
+    <slot name="end" />
     <kbd
       v-if="
         entry.kind !== 'submenu' && entry.kind !== 'group' && entry.shortcut

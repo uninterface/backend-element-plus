@@ -10,6 +10,13 @@ content up to that width.
 Use `width="full"` or `width="content"` to select the root width explicitly
 (`navigation.menu.width.v1`). Floating submenus size independently.
 
+The `end` slot adds passive content to labelled vertical-tree leaf rows
+(`navigation.menu.end.v1`). It follows the row's logical inline end and
+contributes to the accessible description alongside any authored entry
+description. When a leaf has an href, the native anchor and the menu item
+both use the entry label as their accessible name and reference the same
+description. Empty end content takes no space.
+
 Overflowing dropdowns and flyouts scroll inside their native outer popup surface, bounded to the viewport. Each floating level has its own scrollport and contains wheel/touch scroll chaining at its boundaries; nested flyouts remain teleported and can extend beside the parent without being clipped by its scrollport. Native positioning, content height for short menus, keyboard focus and destination activation remain in use. Persistent trees retain content flow inside their containing layout or drawer scrollport. Consumers do not supply popup heights, backend CSS or scroll event handlers.
 
 Navigation and command flyouts register their actual native popper wrappers with Uninterface. Root branches, groups and persistent tree branches forward the enclosing popup scope. The guarded Vite integration for Element Plus 2.14.7 passes the owning surface through ElSubMenu to its native tooltip's `appendTo` prop. This keeps submenu poppers inside the owning dialog or popover while allowing them to extend beyond the parent menu's own scrollport. Review that bridge when upgrading Element Plus.
