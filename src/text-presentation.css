@@ -1,0 +1,38 @@
+/* Explicit text styling for native elements. */
+[data-ui-text-size='-2'] {
+  font-size: var(--el-font-size-extra-small);
+  line-height: 1.5;
+}
+[data-ui-text-size='-1'] {
+  font-size: var(--el-font-size-small);
+  line-height: 1.5;
+}
+[data-ui-text-size='0'] {
+  font-size: var(--el-font-size-base);
+  line-height: normal;
+}
+[data-ui-text-size='1'] {
+  font-size: var(--el-font-size-medium);
+  line-height: 1.4;
+}
+[data-ui-text-size='2'] {
+  font-size: var(--el-font-size-large);
+  line-height: 1.4;
+}
+[data-ui-text-weight='0'] {
+  font-weight: 400;
+}
+[data-ui-text-weight='1'] {
+  font-weight: 600;
+}
+[data-ui-text-weight='2'] {
+  font-weight: 700;
+}
+[data-ui-text-tone='muted']:not(:any-link) {
+  color: var(--el-text-color-regular);
+}
+@media (forced-colors: active) {
+  [data-ui-text-tone='muted']:not(:any-link) {
+    color: CanvasText;
+  }
+}

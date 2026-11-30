@@ -10,6 +10,20 @@ A UiField directly occupying a UiTable cell uses the native table insets instead
 
 The same private cell-content part middle-aligns a direct button host, retaining ElButton's native inline treatment through the announcement wrapper without additional baseline space. Caption-baseline layouts outside that direct cell composition are unchanged. Browser verification uses a standards-mode document and checks actual editor, output, button and artwork centers, including hover and different fonts.
 
+## Native text presentation
+
+This backend supplies `text.presentation.v1` for the core `uiTextStyle`
+binding. Steps -2 through 2 use the native `--el-font-size-*` tokens from
+extra-small through large. The stock Element Plus theme defines these sizes
+as `12px`, `13px`, `14px`, `16px`, and `18px`. Changing the document root
+font size leaves those values fixed. To customize the text scale, override
+the Element Plus font-size tokens in the application theme.
+[Element Plus typography](https://element-plus.org/en-US/component/typography.html#font-convention) · [Element Plus theming](https://element-plus.org/en-US/guide/theming.html#by-css-variable)
+
+Line height is `normal` at step 0 to match ordinary body text. It is 1.5 at
+steps -2 and -1, and 1.4 at steps 1 and 2. Weight steps resolve to 400, 600
+and 700. Muted text uses `--el-text-color-regular`.
+
 ## Content insets
 
 Ordinary `UiContent` uses Element Plus's `--el-main-padding` with a `20px`
