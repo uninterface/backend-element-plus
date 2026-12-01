@@ -610,6 +610,29 @@
 .element-card[data-card-surface='tinted'] {
   background: var(--element-card-tint);
 }
+.element-card[data-ui-card-link-hovered] {
+  border-color: color-mix(in srgb, var(--el-color-primary) 65%, currentColor);
+}
+.element-card[data-ui-card-current] {
+  border-color: var(--el-color-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--el-color-primary) 10%,
+    var(--element-card-base)
+  );
+}
+.element-card[data-ui-card-link-pressed] {
+  border-color: var(--el-color-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--el-color-primary) 17%,
+    var(--element-card-base)
+  );
+}
+.element-card[data-ui-card-link-focus-visible] {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: -3px;
+}
 .element-card[data-card-border='dashed'] {
   --element-card-separator-style: dashed;
   border-style: dashed;
@@ -621,6 +644,24 @@
 .element-card[data-card-border='double'] {
   border-style: double;
   border-width: 3px;
+}
+.element-card[data-ui-card-link-disabled] {
+  border-style: dashed;
+  border-color: var(--el-text-color-disabled);
+}
+.element-card[data-card-border='dashed'][data-ui-card-link-disabled] {
+  border-style: dotted;
+}
+@media (forced-colors: active) {
+  .element-card[data-ui-card-current],
+  .element-card[data-ui-card-link-pressed],
+  .element-card[data-ui-card-link-focus-visible] {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+  .element-card[data-ui-card-link-disabled] {
+    border-color: GrayText;
+  }
 }
 .element-card > .el-card__header,
 .element-card > .el-card__body,

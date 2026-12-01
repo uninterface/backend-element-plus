@@ -211,6 +211,18 @@ All six variants support every declared color. The explicit variant prop takes p
 
 ## Cards and hierarchy
 
+Both link presentations use a direct anchor so a passive card can be a
+block child. Styled links use Element Plus link classes, the configured
+default link type, and its hover underline and disabled colors. An explicit
+semantic color overrides the configured type. Switching presentation keeps
+the anchor and default slot content mounted. Linked cards use the primary token for
+the border, current and pressed tints, and inset focus outline.
+
+Disabled linked cards use the Element Plus disabled text token for a
+dashed outer boundary. An originally dashed boundary becomes dotted.
+Forced colors uses the system disabled color. The keyboard focus outline
+stays visible independently of the disabled boundary.
+
 Cards support an absent header without reserving a blank header band or separator. The optional `top-end` slot anchors concise actions to the card frame using logical edges, independently of preview/media content. Its inset follows half the current card padding, including density changes; the enclosing frame stays positioned and focus remains unclipped. Collection cards use this slot for `card-action-placement="top-end"` and omit headers without selection or meaningful header fields.
 
 UiCard supports five structural requests: -2/-1 higher, 0 ordinary, 1/2 subordinate. Its default map shares the two higher treatments; all other defaults differ. Every level retains a full outline and readable body content. Ordinary/higher levels use solid outlines; both subordinate levels use dashed outlines, independently of color. Higher cards use roomy insets, a band header, large title and raised surface; zero uses normal insets with a band, large title and raised surface; one uses compact insets and a band header; two retains the band and adds a tinted surface and smaller title. Headerless cards retain surface, boundary, density and elevation cues.

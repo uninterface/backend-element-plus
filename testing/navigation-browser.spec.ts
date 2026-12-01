@@ -12,9 +12,72 @@ const openEndSlotFixture = createBrowserFixture(
   build,
   new URL('./fixtures/navigation-end-browser.ts', import.meta.url),
 )
+const openLinkedCardFixture = createBrowserFixture(
+  build,
+  new URL('./fixtures/linked-card-browser.ts', import.meta.url),
+)
 
 test.afterEach(async ({ page }, info) => {
   await attachMenuDiagnostics(page, info)
+})
+
+test('links keep native styling and accept inline labels and passive cards', async ({
+  page,
+}) => {
+  await openLinkedCardFixture(page)
+  const inline = page.getByRole('link', { name: 'Inline summary', exact: true })
+  const native = page.getByRole('link', { name: 'Native summary', exact: true })
+  const rich = page.getByRole('link', { name: 'Open record', exact: true })
+  const toggle = page.getByRole('button', { name: 'Switch presentation' })
+
+  await expect(page.locator('p > a > em')).toHaveText('Inline summary')
+  await expect(rich.locator(':scope > #record-card')).toBeVisible()
+  await expect(
+    rich.locator(':scope > #record-card + #record-icon'),
+  ).toBeVisible()
+  await expect(inline).toHaveClass(/\bel-link--warning\b/)
+  await expect(rich).toHaveClass(/\bel-link--primary\b/)
+  await expect(inline).toHaveCSS(
+    'color',
+    await native.evaluate((link) => getComputedStyle(link).color),
+  )
+  await inline.hover()
+  const hoverPaint = await inline.evaluate(
+    (link) => getComputedStyle(link, '::after').borderBottomColor,
+  )
+  await native.hover()
+  expect(hoverPaint).toBe(
+    await native.evaluate(
+      (link) => getComputedStyle(link, '::after').borderBottomColor,
+    ),
+  )
+
+  await toggle.focus()
+  await page.keyboard.press('Tab')
+  await expect(inline).toBeFocused()
+  await expect(inline).toHaveCSS('outline-style', 'solid')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#summary$/)
+  await rich.getByText('Open record').click()
+  await expect(page).toHaveURL(/#record$/)
+
+  const anchor = await rich.elementHandle()
+  const card = await rich.locator(':scope > #record-card').elementHandle()
+  await toggle.click()
+  await expect(rich).toHaveCSS('display', 'block')
+  await expect(
+    rich.locator(':scope > #record-icon + #record-card'),
+  ).toBeVisible()
+  expect(
+    await anchor!.evaluate(
+      (element) => element === document.getElementById('record-link'),
+    ),
+  ).toBe(true)
+  expect(
+    await card!.evaluate(
+      (element) => element === document.getElementById('record-card'),
+    ),
+  ).toBe(true)
 })
 
 test('the persistent menu keeps the native link name stable as end content changes', async ({
