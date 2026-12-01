@@ -13,7 +13,10 @@ The same private cell-content part middle-aligns a direct button host, retaining
 ## Native text presentation
 
 This backend supplies `text.presentation.v1` for the core `uiTextStyle`
-binding. Steps -2 through 2 use the native `--el-font-size-*` tokens from
+options through its ordinary stylesheet. With `maxLines`, the browser wraps
+text within its allocated width and draws an ellipsis on overflow.
+
+Size steps -2 through 2 use the native `--el-font-size-*` tokens from
 extra-small through large. The stock Element Plus theme defines these sizes
 as `12px`, `13px`, `14px`, `16px`, and `18px`. Changing the document root
 font size leaves those values fixed. To customize the text scale, override
