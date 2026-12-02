@@ -1591,7 +1591,8 @@ body,
 /* ElMenu resets only padding-left. Reset the list inset on either inline edge. */
 .element-plus-navigation-surface:is(
     [data-navigation-mode='vertical-tree'],
-    [data-navigation-mode='vertical-popup']
+    [data-navigation-mode='vertical-popup'],
+    [data-navigation-mode='icon-popup']
   )
   > .element-navigation-menu {
   padding-inline: 0;
