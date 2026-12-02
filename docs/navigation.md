@@ -4,6 +4,11 @@ ElMenu/ElSubMenu/ElMenuItem. The existing private menu-context bridge supplies c
 
 All four UiNavMenu presentations are implemented: horizontal, vertical-tree, vertical-popup, and icon-popup. The shared controller owns current/path/requests, while each view owns expansion. Current changes reveal persistent ancestry without opening closed flyouts. Native markup, focus mechanics and styling remain backend-owned. Group and descendant slots preserve leading icons; check selection and shortcut hints are absent from navigation projections.
 
+The `./integration` export supplies the preferred
+`navigation-rail-inline-size` for a host containing the icon rail.
+Read the effective value with `useUiThemeMeasurement`. Set an application
+override through the `measurements` option of `createUiApplication`.
+
 With `width` omitted, the `horizontal` root fills the parent's offered width.
 The `vertical-tree`, `vertical-popup`, and `icon-popup` roots size to their
 content up to that width.

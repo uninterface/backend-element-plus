@@ -29,6 +29,7 @@ export default {
     },
   },
   icons,
+  measurements: { 'navigation-rail-inline-size': '4.5rem' },
   create({ nativeLocale }) {
     return {
       Root: defineComponent({
