@@ -24,5 +24,9 @@
   .el-icon.element-icon {
     width: 1em;
     height: 1em;
+    /* A centered layout uses a flex wrapper. Keep the square even when its
+       allocation is narrower than 1em.
+       https://www.w3.org/TR/css-flexbox-1/#flex-shrink-property */
+    flex: none;
   }
 </style>
