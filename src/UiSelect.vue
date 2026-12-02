@@ -12,10 +12,14 @@
   import { computed, ref, useAttrs, watchPostEffect, onUpdated } from 'vue'
   import { useSelectEscape } from './selectEscape'
   import { ElSelect, ElOption, ElOptionGroup, useLocale } from 'element-plus'
-  import type { UiSelectViewProps } from '@uninterface/uninterface/backend'
+  import type {
+    UiSelectViewProps,
+    UiSelectViewSlots,
+  } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
   const presentation = useFieldPresentation()
   const props = defineProps<UiSelectViewProps>()
+  const slots = defineSlots<UiSelectViewSlots>()
   const emit = defineEmits<{
     update: [value: string]
     blur: []
@@ -89,6 +93,7 @@
         [
           presentation.describedBy(props.binding),
           statusMessage.value ? `${props.binding.id}-source-status` : undefined,
+          slots.value ? `${props.binding.id}-selected-label` : undefined,
         ]
           .filter(Boolean)
           .join(' ') || undefined,
@@ -141,7 +146,15 @@
       "
       @blur="$emit('blur')"
     >
-      <template #label>{{ selectedLabel }}</template>
+      <template #label>
+        <span
+          v-if="$slots.value"
+          aria-hidden="true"
+        >
+          <slot name="value" />
+        </span>
+        <template v-else>{{ selectedLabel }}</template>
+      </template>
       <template
         v-for="(group, index) in groups"
         :key="index"
@@ -157,7 +170,21 @@
             :value="option.value"
             :label="option.label"
             :disabled="option.disabled"
-          />
+            :class="{ 'element-select-rich-option': $slots.option }"
+            :aria-label="$slots.option ? option.label : undefined"
+          >
+            <template
+              v-if="$slots.option"
+              #default
+            >
+              <span aria-hidden="true">
+                <slot
+                  name="option"
+                  v-bind="option"
+                />
+              </span>
+            </template>
+          </ElOption>
         </ElOptionGroup>
         <template v-else>
           <ElOption
@@ -167,10 +194,31 @@
             :value="option.value"
             :label="option.label"
             :disabled="option.disabled"
-          />
+            :class="{ 'element-select-rich-option': $slots.option }"
+            :aria-label="$slots.option ? option.label : undefined"
+          >
+            <template
+              v-if="$slots.option"
+              #default
+            >
+              <span aria-hidden="true">
+                <slot
+                  name="option"
+                  v-bind="option"
+                />
+              </span>
+            </template>
+          </ElOption>
         </template>
       </template>
     </ElSelect>
+    <span
+      v-if="$slots.value"
+      :id="`${binding.id}-selected-label`"
+      class="element-visually-hidden"
+    >
+      {{ selectedLabel }}
+    </span>
     <span
       :id="`${binding.id}-source-status`"
       :data-uninterface-source-state="status.state"

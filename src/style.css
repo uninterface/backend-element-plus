@@ -5,6 +5,18 @@
 @import './native-content.css';
 @import './text-presentation.css';
 
+/* Retain the native 34px minimum while allowing rich option rows to grow.
+   https://github.com/element-plus/element-plus/blob/2.14.7/packages/theme-chalk/src/option.scss#L27-L38 */
+.element-select-rich-option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 34px;
+  line-height: normal;
+  padding-block: 0.25rem;
+}
+
 .element-content {
   /* Bare text needs the same emergency wrapping as ordinary prose. */
   overflow-wrap: break-word;

@@ -1,11 +1,22 @@
 # Selection, feedback and panels
 
+## Single-select display slots
+
 This backend provides `layout.inline.v1` for peer layouts. Inline linear,
 flow, and start/end views use phrasing-compatible allocation and root
 wrappers with the same spacing policy as the ordinary layouts. Core uses
 that spacing policy for the inline grid.
 
+Rich option rows retain a 34 px minimum and can grow past the stock
+single-line height for multi-line content.
+
+
+`UiSelect` maps option content to `ElOption`'s default slot and selected content to `ElSelect`'s `label` slot. The native picker retains its option and input behavior, and the adapter exposes the selected text for a custom value display.
+The backend declares `input.select.single.v2` and both rich presentation capabilities.
+
 ## Multiple selection
+
+`UiMultiSelect` supports `input.select.multiple.v2`. Custom options use ElOption content. The value slot fills each native tag label, including labels in the collapse tooltip. Native tag collapse and removal still apply. It also declares both rich rendering capabilities.
 
 UiMultiSelect uses ElSelect multiple with collapse-tags, collapse-tags-tooltip and native clearing. The native clear-icon position contains a keyboard-operable button using the native CircleClose artwork. It edits the complete field-owned string array; codecs translate business values. Clearing preserves loaded disabled selections and is available only when editable memberships exist in a ready source. Missing selected choices remain visible and removable after a ready response. Pending/error sources retain current values and block candidate edits. This is separate from UiSelect's single-value surface.
 
