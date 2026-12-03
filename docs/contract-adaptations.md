@@ -75,7 +75,7 @@ The following mappings describe this installed adapter. Shared strategy requests
 
 | Backend | Presentation and concrete adaptation |
 |---|---|
-| Element Plus | Native el-upload-dragger surface, UploadFilled/ElIcon presentation, ElProgress and ElButton. ElUpload combines chooser activation, file list and transfer behavior; the adapter reuses its surface while isolating independent actions and core-owned acceptance. Dragger spacing and preview bounds are adapted to fit the allocated control without scrolling |
+| Element Plus | Native ElInput wrapper surface with UploadFilled/ElIcon artwork, ElProgress and ElButton. An independent chooser preserves guarded acquisition and the backend adapts the artwork and preview to the allocated region |
 
 ### Notice variants
 

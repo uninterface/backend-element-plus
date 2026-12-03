@@ -1677,19 +1677,23 @@ body,
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  justify-content: flex-start;
   gap: 0.75rem;
-  --el-upload-dragger-padding-horizontal: 10px;
-  --el-upload-dragger-padding-vertical: 24px;
+  --element-upload-padding-block: 25px;
+  --element-upload-border-color: var(--el-input-border-color);
+  padding: var(--element-upload-padding-block) 11px;
+  line-height: normal;
+  cursor: default;
 }
 .element-plus-upload-region[data-extent='compact'] {
-  --el-upload-dragger-padding-vertical: 16px;
+  --element-upload-padding-block: 17px;
   block-size: 10rem;
 }
 .element-plus-upload-region[data-extent='large'] {
   block-size: 18rem;
 }
 .element-plus-upload-region[data-extent='fill'] {
-  --el-upload-dragger-padding-vertical: 16px;
+  --element-upload-padding-block: 17px;
   block-size: 100%;
 }
 .element-plus-upload-region > * {
@@ -1701,19 +1705,34 @@ body,
   max-inline-size: 100%;
   white-space: normal;
 }
-.element-plus-upload-region:focus-visible,
-.element-plus-upload-region:focus-within {
-  outline: none;
-  border-color: var(--el-color-primary);
+.element-plus-upload-region:hover {
+  --element-upload-border-color: var(--el-input-hover-border-color);
 }
-/* The adapter's dragger is the group root, rather than a child of .el-upload.
-   Apply the native upload disabled treatment at that actual boundary. */
-.element-plus-upload-region[aria-disabled='true'],
-.element-plus-upload-region[aria-disabled='true']:hover {
-  cursor: not-allowed;
-  background-color: var(--el-disabled-bg-color);
-  border-color: var(--el-disabled-border-color);
-  color: var(--el-disabled-text-color);
+.element-plus-upload-region:is(:focus-within, [data-dragging]) {
+  --element-upload-border-color: var(--el-input-focus-border-color);
+  box-shadow: 0 0 0 1px var(--element-upload-border-color) inset;
+}
+.element-plus-upload-region[data-dragging] {
+  background-color: var(--el-color-primary-light-9);
+}
+.element-plus-upload-region[aria-disabled='true'] {
+  --element-upload-border-color: var(--el-disabled-border-color);
+}
+/* ElInput draws its boundary with an inset shadow. Replace it with dots
+   inside the same rectangle so the layout and chooser hit area stay stable. */
+.el-input > .element-plus-upload-region[data-boundary='dotted'] {
+  box-shadow: none;
+}
+.element-plus-upload-region[data-boundary='dotted']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px dotted var(--element-upload-border-color);
+  border-radius: inherit;
+  pointer-events: none;
+}
+.element-plus-upload-region[data-boundary='dotted']:focus-within::after {
+  border-width: 2px;
 }
 .element-plus-upload-region[aria-disabled='true'] .el-upload__text {
   color: var(--el-disabled-text-color);
@@ -1800,8 +1819,8 @@ body,
   white-space: nowrap;
 }
 
-/* Preserve ElUpload's native dragger surface and upload icon. The explicit
-   chooser isolates activation from preview/actions within the full frame. */
+/* ElUpload scopes its artwork styles to the dragger. Keep them on the
+   chooser here so the outer region can use the input surface. */
 .element-plus-upload-region > .element-plus-upload-choose {
   align-self: stretch;
   display: flex;
@@ -1811,12 +1830,24 @@ body,
   color: inherit;
   border: 0;
   cursor: pointer;
+  line-height: normal;
+}
+.element-plus-upload-choose > .el-icon--upload {
+  margin-block-end: 16px;
+  color: var(--el-text-color-placeholder);
+  font-size: 67px;
+  line-height: 50px;
+}
+.element-plus-upload-choose > .el-upload__text {
+  color: var(--el-text-color-regular);
+  font-size: 14px;
+  text-align: center;
 }
 .element-plus-upload-choose:disabled {
   cursor: default;
 }
 .element-plus-upload-choose:focus-visible {
-  /* The native drag-area border above owns this chooser's focus indication. */
+  /* The input surface owns this chooser's focus indication. */
   outline: none;
 }
 @media (forced-colors: active) {
@@ -1824,6 +1855,16 @@ body,
   .element-plus-upload-region:has(> .element-plus-upload-choose:focus-visible) {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+  /* Retain the dragger's stronger edge when forced colors suppress shadow.
+     https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+  .element-plus-upload-region[data-dragging]::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 2px solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
   }
 }
 

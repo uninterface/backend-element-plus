@@ -42,13 +42,16 @@ export const presentationParts = {
   async uploadRegion(region) {
     const surface = region
     const chooser = region.locator('[data-upload-choose]')
+    const dotted = (await region.getAttribute('data-boundary')) === 'dotted'
     return {
       surface,
       chooser,
       chooserFocus:
         (await region.getAttribute('data-upload-recovery')) !== null
           ? { target: chooser, kind: 'outline' }
-          : { target: surface, kind: 'border' },
+          : dotted
+            ? { target: surface, kind: 'border', pseudo: '::after' }
+            : { target: surface, kind: 'inset-shadow' },
     }
   },
   temporalPicker: (picker) =>

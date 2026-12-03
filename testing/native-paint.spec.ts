@@ -244,7 +244,7 @@ test('upload and input frame use coordinated native focus paint', async ({
         'upload',
         (await ui.uploadRegion(uploadRoot)).surface,
       )
-      expect(frame.boxShadow).toContain(upload.borderColor)
+      expect(upload.boxShadow).toBe(frame.boxShadow)
     }
 })
 

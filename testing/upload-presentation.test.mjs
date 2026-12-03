@@ -17,7 +17,10 @@ test('upload region preserves native acquisition presentation and independent co
       try {
         const { root } = example
         assert.ok(root)
-        assert.ok(root.matches('.el-upload-dragger'), 'native dragger surface')
+        assert.ok(
+          root.matches('.el-input > .el-input__wrapper'),
+          'native input wrapper surface',
+        )
         assert.ok(
           root.querySelector('.el-icon--upload svg'),
           'native upload artwork',
