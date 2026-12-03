@@ -471,6 +471,9 @@
 .element-entry-rail {
   gap: 0;
 }
+.element-entry-rail > .element-entry-icon {
+  font-size: var(--uninterface-measure-navigation-rail-icon-size, 18px);
+}
 .element-entry-link,
 .element-entry-link:hover {
   color: inherit;

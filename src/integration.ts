@@ -29,7 +29,10 @@ export default {
     },
   },
   icons,
-  measurements: { 'navigation-rail-inline-size': '4.5rem' },
+  measurements: {
+    'navigation-rail-icon-size': '18px',
+    'navigation-rail-inline-size': '4.5rem',
+  },
   create({ nativeLocale }) {
     return {
       Root: defineComponent({
