@@ -20,7 +20,7 @@
   const { text, focused, update, blur } = useUiTemporalEditor(props)
   const editor = ref<UiFocusHandle>()
   const { frame, setEngaged } = useUiControlFrameParticipant({
-    focus: () => editor.value?.focus() ?? Promise.resolve(null),
+    focus: () => editor.value?.focus() ?? Promise.resolve(false),
     invalid: () => props.binding.invalid,
   })
   const picker = ref<{ show(): void }>()
@@ -28,7 +28,7 @@
     // Picker output is canonical, not text to parse with the display adapter.
     props.update(value)
   }
-  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(null) })
+  defineExpose({ focus: () => editor.value?.focus() ?? Promise.resolve(false) })
 </script>
 <template>
   <div

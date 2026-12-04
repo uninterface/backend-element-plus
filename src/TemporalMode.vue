@@ -31,7 +31,7 @@
     )
   defineExpose({ focus })
   const { setEngaged } = useUiControlFrameParticipant({
-    focus: async () => null,
+    focus: async () => false,
   })
   const open = ref(false)
   function visible(value: boolean) {

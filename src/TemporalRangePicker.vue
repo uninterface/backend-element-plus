@@ -39,7 +39,7 @@
   const { context } = useUiResponsive()
   const i18n = useUiI18n()
   const { setEngaged } = useUiControlFrameParticipant({
-    focus: async () => null,
+    focus: async () => false,
   })
   watch(open, setEngaged, { flush: 'sync' })
   const pickerLabel = computed(
