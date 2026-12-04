@@ -2966,6 +2966,151 @@ body,
   align-self: baseline;
 }
 
+.element-input-frame[data-ui-number-input] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'editor increase'
+    'editor decrease';
+  gap: 0;
+}
+.element-input-frame[data-ui-number-input='split'] {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'decrease editor increase';
+}
+.element-input-frame[data-ui-number-input] > .element-control-frame-part {
+  grid-area: editor;
+  align-self: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+.element-input-frame[data-ui-number-input]
+  > .element-button-host:has([data-ui-number-step='increase']) {
+  grid-area: increase;
+}
+.element-input-frame[data-ui-number-input]
+  > .element-button-host:has([data-ui-number-step='decrease']) {
+  grid-area: decrease;
+}
+/* Use ElInputNumber's action widths, including the 1px separator. Its
+   physical anchors become logical grid edges within the normal input height. */
+.element-input-frame[data-ui-number-input] {
+  --ui-number-action-width: 33px;
+  --ui-number-action-font: 13px;
+  --ui-number-editor-inset: 8px;
+  box-sizing: border-box;
+  block-size: var(--el-input-height);
+  padding: 1px;
+}
+.el-input--small > .element-input-frame[data-ui-number-input] {
+  --ui-number-action-width: 25px;
+  --ui-number-action-font: 12px;
+  --ui-number-editor-inset: 5px;
+}
+.el-input--large > .element-input-frame[data-ui-number-input] {
+  --ui-number-action-width: 41px;
+  --ui-number-action-font: 14px;
+  --ui-number-editor-inset: 5px;
+}
+.element-input-frame[data-ui-number-input] > .element-button-host {
+  contain: size;
+  inline-size: var(--ui-number-action-width);
+  align-self: stretch;
+  display: flex;
+}
+.element-input-frame[data-ui-number-input] > .element-button-host > button {
+  position: static;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 0;
+  font-size: var(--ui-number-action-font);
+  background: var(--el-fill-color-light);
+  color: var(--el-text-color-regular);
+}
+.element-input-frame[data-ui-number-input]
+  > .element-button-host
+  > button:hover:not(:disabled) {
+  color: var(--el-color-primary);
+}
+.element-input-frame[data-ui-number-input]
+  > .element-button-host
+  > button:disabled {
+  color: var(--el-disabled-text-color);
+}
+.el-input:not(.is-disabled)
+  > .element-input-frame[data-ui-number-input]:not(
+    .element-input-frame-invalid
+  ):has(> .element-button-host > button:hover) {
+  box-shadow: 0 0 0 1px
+    var(--el-input-focus-border-color, var(--el-color-primary)) inset;
+}
+.element-input-frame[data-ui-number-input] input[role='spinbutton'] {
+  text-align: center;
+}
+.element-input-frame[data-ui-number-input] > .el-input > .el-input__wrapper {
+  padding-inline: var(--ui-number-editor-inset);
+}
+.element-input-frame[data-ui-number-input='stack']
+  > .el-input
+  > .el-input__wrapper {
+  padding-inline-start: 14px;
+}
+.element-input-frame[data-ui-number-input]
+  > .element-button-host
+  > .el-input-number__increase,
+.element-input-frame[data-ui-number-input='stack']
+  > .element-button-host
+  > .el-input-number__decrease {
+  border-inline-start: var(--el-border);
+}
+.element-input-frame[data-ui-number-input='split']
+  > .element-button-host
+  > .el-input-number__decrease {
+  border-inline-end: var(--el-border);
+}
+.element-input-frame[data-ui-number-input='stack']
+  > .element-button-host
+  > .el-input-number__increase {
+  /* The native increase control's separator extends over the decrease row. */
+  block-size: calc(100% + 1px);
+  border-block-end: var(--el-border);
+  border-start-end-radius: var(--el-border-radius-base);
+}
+.element-input-frame[data-ui-number-input='stack']
+  > .element-button-host
+  > .el-input-number__decrease {
+  border-end-end-radius: var(--el-border-radius-base);
+}
+.el-input--small
+  > .element-input-frame[data-ui-number-input='split']
+  .element-button-host
+  .el-icon {
+  transform: scale(0.9);
+}
+.element-input-frame[data-ui-number-input='stack']
+  .element-button-host
+  .el-icon {
+  transform: scale(0.8);
+}
+.element-input-frame[data-ui-number-input='split']
+  > .element-button-host
+  > .el-input-number__decrease {
+  border-start-start-radius: var(--el-border-radius-base);
+  border-end-start-radius: var(--el-border-radius-base);
+}
+.element-input-frame[data-ui-number-input='split']
+  > .element-button-host
+  > .el-input-number__increase {
+  border-start-end-radius: var(--el-border-radius-base);
+  border-end-end-radius: var(--el-border-radius-base);
+}
+
 .element-input-frame-host,
 .element-text-input {
   vertical-align: baseline;

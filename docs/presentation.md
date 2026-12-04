@@ -282,6 +282,8 @@ UiInputFrame composes sub-inputs and supporting content into one input-styled co
 
 ## Shared input frames
 
+`UiNumberInput` follows Element Plus Input Number's centered value and button surfaces. Both layouts use the toolkit's `Plus` and `Minus` icons. The stack puts plus above minus at the trailing edge. The adapter keeps the codec's raw text editor because ElInputNumber parses numeric model updates and normalizes or clears its own draft. Logical placement and the shared step actions remain under Uninterface control.
+
 Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
 ElInput forwards arbitrary data attributes to its native input. Framed editor allocation uses the existing element-control-frame-part class on the outer ElInput wrapper; the native input fills the wrapper. This prevents full-width wrappers from splitting the compound editor into separate rows.

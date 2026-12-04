@@ -113,6 +113,7 @@
       "browser": [
         "testing/table-ssr-native.spec.ts",
         "testing/native-paint.spec.ts",
+        "testing/number-input.spec.ts",
         "testing/navbar-spacing.spec.ts",
         "testing/navigation-browser.spec.ts",
         "testing/temporal-fields.spec.ts",

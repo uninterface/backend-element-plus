@@ -7,8 +7,9 @@
     focusUiTarget,
     useUiButtonPresentation,
   } from '@uninterface/uninterface/backend'
-  import { computed, inject, provide, ref } from 'vue'
+  import { computed, inject, provide, ref, useAttrs } from 'vue'
   import { ElButton, formContextKey } from 'element-plus'
+  import { Minus, Plus } from '@element-plus/icons-vue'
   import { formPresentationKey } from './formPresentation'
   import type { UiButtonViewProps } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
@@ -65,6 +66,13 @@
     hint,
   } = useUiButtonPresentation(props, { collectionActionVariant: 'bordered' })
   const controlSize = useControlSize('UiButton')
+  const attrs = useAttrs()
+  const stepAction = attrs['data-ui-number-step']
+  const numeric = computed(
+    () =>
+      props.frame?.owner === 'parent' &&
+      (stepAction === 'increase' || stepAction === 'decrease'),
+  )
   // Primary neutral is native default ElButton. Other roles retain its surface
   // and use Element's semantic interaction tokens.
   function neutralStyle() {
@@ -103,14 +111,17 @@
       "
       :circle="iconOnly()"
       :text="
-        buttonVariant() === undefined
+        numeric || buttonVariant() === undefined
           ? undefined
           : buttonVariant() === 'text' || buttonVariant() === 'icon'
       "
       :class="{
         'element-button-outline': buttonVariant() === 'outline',
         'element-button-icon-only': iconOnly(),
+        'el-input-number__increase': numeric && stepAction === 'increase',
+        'el-input-number__decrease': numeric && stepAction === 'decrease',
       }"
+      :icon="numeric ? (stepAction === 'increase' ? Plus : Minus) : undefined"
       class="element-button"
       :loading="loading"
       :disabled="disabled || loading"
@@ -127,21 +138,27 @@
           <slot name="icon" />
         </span>
       </template>
-      <span
-        v-if="iconOnly()"
-        class="element-button-icon"
-        aria-hidden="true"
+      <!-- ElButton adds icon-to-label spacing even for an empty default slot. -->
+      <template
+        v-if="!numeric"
+        #default
       >
-        <slot name="icon" />
-      </span>
-      <span
-        class="element-button-label"
-        :class="{
-          'element-visually-hidden element-button-label-hidden': iconOnly(),
-        }"
-      >
-        <slot />
-      </span>
+        <span
+          v-if="iconOnly()"
+          class="element-button-icon"
+          aria-hidden="true"
+        >
+          <slot name="icon" />
+        </span>
+        <span
+          class="element-button-label"
+          :class="{
+            'element-visually-hidden element-button-label-hidden': iconOnly(),
+          }"
+        >
+          <slot />
+        </span>
+      </template>
     </ElButton>
     <span
       class="element-visually-hidden element-button-status"
