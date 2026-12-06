@@ -3836,3 +3836,66 @@ body,
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.element-plus-tree .el-tree[data-size='small'] {
+  --el-tree-node-content-height: var(--el-component-size-small);
+}
+.element-plus-tree .el-tree[data-size='large'] {
+  --el-tree-node-content-height: var(--el-component-size-large);
+}
+.element-plus-tree
+  [role='treeitem'][aria-disabled='true']
+  > .el-tree-node__content {
+  --el-tree-expand-icon-color: var(--el-text-color-disabled);
+  --el-tree-node-hover-bg-color: transparent;
+  color: var(--el-text-color-disabled);
+  cursor: default;
+}
+.element-plus-tree
+  [role='treeitem'][aria-disabled='true']
+  > .el-tree-node__content
+  > .el-tree-node__expand-icon {
+  cursor: default;
+}
+.element-plus-tree .ui-tree-content {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.element-plus-tree .ui-tree-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.element-plus-tree .ui-tree-end {
+  flex: none;
+  margin-inline-start: auto;
+  text-align: end;
+  white-space: nowrap;
+}
+.element-plus-tree .ui-tree-end:empty {
+  display: none;
+}
+.element-plus-tree .ui-tree-icon {
+  flex: none;
+  align-self: center;
+}
+.element-plus-tree .ui-tree-status {
+  margin-block-end: 0.5em;
+}
+/* UiTree presents root feedback outside the tree role. */
+.element-plus-tree > .el-tree > .el-tree__empty-block {
+  display: none;
+}
+.element-plus-tree [role='treeitem']:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.element-plus-tree-placeholder {
+  display: none;
+}

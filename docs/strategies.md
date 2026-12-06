@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiTree retains `ElTree` and its checkbox rendering. Small and large requests set its native row-height token to the matching Element Plus control size. Zero and omission keep the ordinary tree row height.
+
 UiBadge uses ElTag small/default/large. An agreed small or large badge request adjusts the minimum height while allowing wrapped labels to grow. A badge with no agreed request inside a strategy-sized field retains the surrounding native ElForm size when set. It falls back to the configured global size and then the ordinary size.
 
 | Controls | Native levels and mapping |

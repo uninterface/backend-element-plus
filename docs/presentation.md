@@ -361,3 +361,11 @@ Default infinite loading/completion feedback is centered and subordinate to reco
 ## Progress bars
 
 Standalone and upload-hosted bars share `UiProgressBar.vue` and `progress.bar.v1`. Both measured and unknown progress use horizontal bars. See the [shared progress guide](progress.md) for this backend’s native mapping, precise range, semantic color and reduced-motion adaptations. The producer retains operation and announcement ownership.
+
+## Inline trees
+
+The tree adapter consumes the forwarded `draggable` attribute before it reaches ElTree. Node reordering requires a shared move contract and application acceptance. Ordinary root attributes and listeners continue to reach the tree surface.
+
+A successfully loaded empty root invokes the dedicated empty slot with Core's localized UiEmpty default or the authored replacement. It renders once outside the tree role, with no status role, live region or extra focus target. Root loading uses its own status node. Empty lazy branches display as leaves.
+
+The inline tree renders `ElTree` with native disclosure, rows, current highlighting and checkboxes. Strict checking lets core resolve cascades over the business hierarchy, including lazy descendants. The adapter applies checked and mixed values through `getNode()` and `setChecked()`. An undiscovered branch is represented in the native node store so it keeps its disclosure before real children arrive. The adapter also synchronizes controlled expansion through the node handles. The shared keyboard bridge supplies directional movement because the toolkit routes both horizontal keys through row click.
