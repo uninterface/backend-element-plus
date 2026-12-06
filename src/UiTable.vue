@@ -589,12 +589,6 @@
             </td>
           </tr>
         </Teleport>
-        <p
-          v-if="!sizing.fits.value"
-          role="status"
-        >
-          {{ sizeConstraintLabel }}
-        </p>
       </div>
 
       <Status
