@@ -1,7 +1,9 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
+  defineOptions({ inheritAttrs: false })
   import type { UiBadgeViewProps } from '@uninterface/uninterface/backend'
   import { useControlSizePresentation } from './controlSize'
   const props = defineProps<UiBadgeViewProps>()
@@ -26,6 +28,7 @@
 </script>
 <template>
   <ElTag
+    v-bind="uiNativeAttributes($attrs, 'root')"
     class="element-badge"
     :class="{
       'element-badge-small': requestedSize === 'small',

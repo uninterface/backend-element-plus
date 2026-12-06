@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -12,9 +13,11 @@
     // Accepted owner state is fed back through modelValue on the next Vue update.
     return false
   }
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <ElCollapse
+    v-bind="uiNativeAttributes($attrs, 'root')"
     :model-value="expanded ? [panelId] : []"
     :before-collapse="request"
   >

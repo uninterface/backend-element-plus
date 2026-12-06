@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { onDeactivated, shallowRef as zRef } from 'vue'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
@@ -78,7 +79,7 @@
     const input = root.value?.querySelector('input[role="combobox"]')
     if (!input) return
     syncUiTargetAttributes(input, {
-      ...attrs,
+      ...uiNativeAttributes(attrs, 'select'),
       id: props.binding.id,
       disabled: props.binding.disabled || undefined,
       type: 'text',

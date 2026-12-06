@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
   import { useUiCollectionFooterCompact } from '@uninterface/uninterface/backend'
@@ -27,9 +28,11 @@
     event.stopPropagation()
     void props.commit('enter')
   }
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <ElFormItem
+    v-bind="uiNativeAttributes($attrs, 'root')"
     :size="compact ? 'small' : undefined"
     class="element-paginator-jumper"
     :label="label"

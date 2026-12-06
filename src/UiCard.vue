@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -15,7 +16,7 @@
 <template>
   <ElCard
     ref="loadingHost"
-    v-bind="$attrs"
+    v-bind="uiNativeAttributes($attrs, 'root')"
     class="element-card"
     :data-card-body="bodyLayout ? 'layout' : undefined"
     :data-card-top-end="$slots['top-end'] ? '' : undefined"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
   import { useUiZPart } from '@uninterface/uninterface/backend'
@@ -11,9 +12,13 @@
   const ns = useNamespace('breadcrumb')
   // Native item markup/theme, with link semantics on actual destinations only.
   // ElBreadcrumbItem unconditionally assigns role=link to its inner span.
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
-  <ElBreadcrumb :aria-label="label">
+  <ElBreadcrumb
+    v-bind="uiNativeAttributes($attrs, 'root')"
+    :aria-label="label"
+  >
     <ol class="element-breadcrumb-list">
       <li
         v-for="item in items"

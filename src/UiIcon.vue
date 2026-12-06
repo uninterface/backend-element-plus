@@ -1,13 +1,16 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
   import { ElIcon } from 'element-plus'
   import type { UiIconViewProps } from '@uninterface/uninterface/backend'
   defineProps<UiIconViewProps>()
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <ElIcon
+    v-bind="uiNativeAttributes($attrs, 'root')"
     class="element-icon"
     :color="
       tone

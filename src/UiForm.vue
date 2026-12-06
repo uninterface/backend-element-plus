@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiFormFocus } from '@uninterface/uninterface/backend'
   import { uiFocusPresentation } from './focus'
   import { useUiZView } from '@uninterface/uninterface/backend'
@@ -16,6 +17,7 @@
     () => element.value?.$el as HTMLElement | undefined,
   )
   defineExpose({ focusInvalid })
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <ElForm
@@ -28,7 +30,7 @@
     :aria-label="binding.label"
     :aria-busy="binding.pending"
     novalidate
-    v-bind="uiFocusPresentation"
+    v-bind="{ ...uiNativeAttributes($attrs, 'form'), ...uiFocusPresentation }"
     @submit.prevent="$emit('submit')"
     @reset.prevent="$emit('reset')"
   >

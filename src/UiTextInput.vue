@@ -1,11 +1,15 @@
 <script setup lang="ts">
+  import {
+    syncUiTargetAttributes,
+    uiNativeAttributes,
+  } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
   import { useControlSize } from './controlSize'
   import { focusUiTarget } from '@uninterface/uninterface/backend'
   import { useFieldPresentation } from './fieldPresentation'
-  import { ref } from 'vue'
+  import { ref, useAttrs, type Directive } from 'vue'
   import { ElInput, ElButton } from 'element-plus'
   import type { UiTextInputViewProps } from '@uninterface/uninterface/backend'
   import { View as ShowIcon, Hide as HideIcon } from '@element-plus/icons-vue'
@@ -14,6 +18,43 @@
   const props = defineProps<UiTextInputViewProps>()
   defineEmits<{ update: [value: string]; blur: [] }>()
   const element = ref<InstanceType<typeof ElInput>>()
+  const attrs = useAttrs()
+  const isListener = (key: string) => /^on[^a-z]/.test(key)
+  function inputAttributes() {
+    return Object.fromEntries(
+      Object.entries(uiNativeAttributes(attrs, 'input')).filter(
+        ([key]) => !isListener(key),
+      ),
+    )
+  }
+  let listenerTarget: HTMLInputElement | HTMLTextAreaElement | null = null
+  function syncListeners(root: HTMLElement) {
+    const input = root.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+      'input, textarea',
+    )
+    if (listenerTarget && listenerTarget !== input)
+      syncUiTargetAttributes(listenerTarget, {})
+    listenerTarget = input
+    // ElInput emits strings for input/change. Caller listeners observe the
+    // actual DOM event and stay on the input when the view changes modes.
+    if (input)
+      syncUiTargetAttributes(
+        input,
+        Object.fromEntries(
+          Object.entries(uiNativeAttributes(attrs, 'input')).filter(([key]) =>
+            isListener(key),
+          ),
+        ),
+      )
+  }
+  const vNativeListeners: Directive<HTMLElement> = {
+    mounted: syncListeners,
+    updated: syncListeners,
+    beforeUnmount() {
+      if (listenerTarget) syncUiTargetAttributes(listenerTarget, {})
+      listenerTarget = null
+    },
+  }
   defineExpose({
     focus: () =>
       focusUiTarget(
@@ -27,6 +68,7 @@
 </script>
 <template>
   <ElInput
+    v-native-listeners
     class="element-text-input"
     :data-ui-control-frame="frame?.owner"
     :style="{
@@ -44,7 +86,7 @@
     :size="controlSize"
     ref="element"
     v-bind="{
-      ...$attrs,
+      ...inputAttributes(),
       ...(multiline ? { textContent: value } : { '^value': value }),
     }"
     :id="binding.id"

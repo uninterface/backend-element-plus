@@ -1,8 +1,12 @@
 <script setup lang="ts">
   import { uiFocusPresentation } from './focus'
   import { useUiCollectionHeaderField } from '@uninterface/uninterface/backend'
-  import { useUiZView } from '@uninterface/uninterface/backend'
+  import {
+    uiNativeAttributes,
+    useUiZView,
+  } from '@uninterface/uninterface/backend'
   useUiZView()
+  defineOptions({ inheritAttrs: false })
 
   import { computed, provide, ref } from 'vue'
   import { useControlSize } from './controlSize'
@@ -146,7 +150,10 @@
     "
     :aria-busy="(binding.group && binding.validating) || undefined"
     :aria-invalid="(binding.group && Boolean(binding.issue)) || undefined"
-    v-bind="binding.group ? uiFocusPresentation : {}"
+    v-bind="{
+      ...uiNativeAttributes($attrs, 'root'),
+      ...(binding.group ? uiFocusPresentation : {}),
+    }"
   >
     <template
       v-if="!checkboxLabel"

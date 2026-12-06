@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -97,7 +98,8 @@
     <ElButton
       :size="controlSize"
       ref="element"
-      v-bind="$attrs"
+      v-bind="uiNativeAttributes(attrs, 'button')"
+      tag="button"
       :native-type="type"
       :form="form"
       :title="hint()"

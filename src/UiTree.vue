@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import {
     useUiTreeView,
     useUiZView,
@@ -30,8 +31,7 @@
   useUiZView()
   const native = ref<InstanceType<typeof ElTree>>()
   function treeAttributes(attrs: Record<string, unknown>) {
-    // Reordering requires a shared move contract and application acceptance.
-    const { draggable: _draggable, ...forwarded } = attrs
+    const { draggable, ...forwarded } = uiNativeAttributes(attrs, 'root')
     return forwarded
   }
   interface Entry {
