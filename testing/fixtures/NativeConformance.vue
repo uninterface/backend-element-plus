@@ -73,7 +73,10 @@
             :field="choice"
             label="Selection"
           >
-            <UiSelect :control="entries" />
+            <UiSelect
+              :control="entries"
+              multiple
+            />
           </UiField>
           <UiField
             :field="choice"

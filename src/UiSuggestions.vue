@@ -81,6 +81,7 @@
       <div
         v-if="message"
         role="status"
+        :aria-live="status === 'error' ? 'off' : undefined"
       >
         <small v-if="results.length">{{ message }}</small>
         <template v-else>{{ message }}</template>

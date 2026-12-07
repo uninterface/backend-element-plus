@@ -18,6 +18,28 @@ test('element-plus: native pagination is used for bounded numbered sources', asy
           null,
           'native page buttons replace the custom page input',
         )
+        await fixture.load(0)
+        const controls = [...nav.querySelectorAll('button')]
+        assert.equal(controls.length, 4)
+        assert.ok(controls.every((button) => button.disabled))
+        assert.ok(controls.every((button) => button.querySelector('svg')))
+        assert.equal(
+          nav.querySelector('[aria-current="page"], [aria-current="true"]'),
+          null,
+        )
+        assert.ok(controls.every((button) => button.closest('.el-pagination')))
+        assert.equal(nav.querySelector('.el-pager'), null)
+        await fixture.load(undefined)
+        const next = nav.querySelector('button[aria-label="Next"]')
+        assert.equal(next?.disabled, false)
+        assert.match(nav.textContent, /Page 1/)
+        next.click()
+        await new Promise((resolve) => setTimeout(resolve, 0))
+        assert.match(nav.textContent, /Page 2/)
+        assert.equal(
+          nav.querySelector('button[aria-label="Next"]')?.disabled,
+          true,
+        )
         assert.deepEqual(Array.from(fixture.errors), [])
       } finally {
         fixture.dispose()

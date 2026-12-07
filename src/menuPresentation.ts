@@ -23,7 +23,6 @@ export interface MenuPresentation {
   activate(key: string): void
   link(key: string, event: MouseEvent): void
   expand(key: string, open: boolean, moveFocus?: boolean): void
-  retry(key?: string): void
   register(key: string | undefined, surface: HTMLElement): () => void
   focus(key?: string, last?: boolean): void
   tabstops(): void
@@ -41,7 +40,6 @@ export function useMenuPresentation(
   emit: {
     (event: 'activate', key: string): void
     (event: 'expand', key: string, open: boolean): void
-    (event: 'retry', key?: string): void
     (event: 'close'): void
   },
   mode: () => string = () => 'horizontal',
@@ -319,7 +317,6 @@ export function useMenuPresentation(
       // Only explicit command clicks and keyboard entry request focus movement.
       void expand(key, open, moveFocus)
     },
-    retry: (key) => emit('retry', key),
     register(key, surface) {
       surfaces.set(key, surface)
       void nextTick(tabstops)

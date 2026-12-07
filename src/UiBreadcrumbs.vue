@@ -58,17 +58,10 @@
     </ol>
     <div
       v-if="status?.message"
-      role="status"
+      :role="status.failed ? undefined : 'status'"
       :aria-busy="status.pending || undefined"
     >
       {{ status.message }}
-      <ElButton
-        text
-        v-if="status.failed"
-        @click="retry?.()"
-      >
-        {{ status.retryLabel }}
-      </ElButton>
     </div>
   </ElBreadcrumb>
 </template>

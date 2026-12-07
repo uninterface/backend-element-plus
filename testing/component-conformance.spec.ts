@@ -12,7 +12,40 @@ const openFixture = createBrowserFixture(
   build,
   new URL('./fixtures/native-conformance.ts', import.meta.url),
 )
+const openCollectionFooter = createBrowserFixture(
+  build,
+  new URL('./fixtures/collection-footer.ts', import.meta.url),
+)
 const uiTest = (page: Page) => createUiTest(page, uiTestAdapter)
+
+test('the native choice popup retains single selection', async ({ page }) => {
+  await openFixture(page, { scenario: 'segmented-focus' })
+  const picker = uiTest(page).select({ name: 'Selection' })
+  await picker.open()
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toHaveCount(1)
+  await expect(listbox).not.toHaveAttribute('aria-multiselectable', 'true')
+})
+
+test('the native page-size popup retains single selection', async ({
+  page,
+}) => {
+  await openCollectionFooter(page)
+  await page.evaluate(async () => {
+    const { Fixture } = window as unknown as {
+      Fixture: typeof import('./fixtures/collection-footer')
+    }
+    const footer = await Fixture.mountCollectionFooter()
+    await footer.load()
+  })
+  await page
+    .locator('[data-part="size"]')
+    .getByRole('combobox')
+    .press('ArrowDown')
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toHaveCount(1)
+  await expect(listbox).not.toHaveAttribute('aria-multiselectable', 'true')
+})
 
 test('Element Plus paints inset focus on selected and unselected segments', async ({
   page,

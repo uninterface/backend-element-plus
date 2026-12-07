@@ -3178,10 +3178,6 @@ body,
 .element-paginator[data-compact] > .el-pagination {
   white-space: nowrap;
 }
-.element-paginator[data-compact] > .el-button {
-  margin-inline-start: 0;
-}
-
 /* Five visible digit cells; native padding/borders are additional, never maxlength. */
 .element-paginator-jumper input {
   box-sizing: content-box;

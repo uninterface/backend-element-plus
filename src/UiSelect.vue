@@ -56,13 +56,6 @@
   const dismissOwner = useSelectEscape()
   function keydown(event: KeyboardEvent) {
     dismissOwner(event)
-    if (
-      ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', 'F4', ' '].includes(
-        event.key,
-      ) ||
-      (event.key.length === 1 && !event.ctrlKey && !event.metaKey)
-    )
-      requestLoad()
   }
   function change(value: unknown) {
     const option = props.options.find((option) => option.value === value)
@@ -123,7 +116,6 @@
     ref="root"
     :class="attrs.class"
     :style="attrs.style as any"
-    @pointerdown.capture="requestLoad"
     @keydown.capture="keydown"
   >
     <ElSelect
@@ -225,6 +217,7 @@
       :data-uninterface-source-state="status.state"
       class="element-visually-hidden element-select-status"
       role="status"
+      :aria-live="status.state === 'error' ? 'off' : undefined"
     >
       {{ statusMessage }}
     </span>

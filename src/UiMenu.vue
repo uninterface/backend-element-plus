@@ -15,7 +15,6 @@
     close: []
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   const { host, id, anchor, point, hostBindings, activated, close } =
     useUiMenuView(() => props.binding, emit, {
@@ -49,7 +48,6 @@
         :popup="binding.mode === 'popup'"
         @activate="activated"
         @expand="(key, open) => $emit('expand', key, open)"
-        @retry="$emit('retry', $event)"
         @close="close()"
       >
         <template #entry="scope">

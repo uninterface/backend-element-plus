@@ -20,7 +20,6 @@
   const emit = defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
     close: []
   }>()
   const generatedId = useId()

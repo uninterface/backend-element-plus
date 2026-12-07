@@ -15,7 +15,6 @@
     watchEffect,
   } from 'vue'
   import {
-    ElButton,
     ElMenuItem,
     ElMenuItemGroup,
     ElSubMenu,
@@ -436,20 +435,9 @@
     <!-- ElMenu has no async-state slot. Reuse ElSelect's feedback treatment. -->
     <p
       class="el-select-dropdown__empty"
-      role="status"
+      :role="status?.failed ? undefined : 'status'"
     >
       {{ message }}
     </p>
-    <ElButton
-      v-if="status?.failed"
-      native-type="button"
-      type="primary"
-      text
-      role="menuitem"
-      tabindex="-1"
-      @click="presentation.retry(parentKey)"
-    >
-      {{ status.retryLabel }}
-    </ElButton>
   </li>
 </template>

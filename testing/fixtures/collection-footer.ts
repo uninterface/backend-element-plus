@@ -85,7 +85,10 @@ export async function mountCollectionFooter() {
           size: () =>
             show.value && size.value
               ? h('div', { 'data-part': 'size' }, [
-                  h(UiPaginatorSizeSelect, { binding: pagination }),
+                  h(UiPaginatorSizeSelect, {
+                    binding: pagination,
+                    multiple: true,
+                  }),
                 ])
               : null,
           paginator: () =>
