@@ -1,0 +1,45 @@
+{
+  "mode": "preset",
+  "text": [
+    "Helvetica Neue",
+    "Helvetica",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    "微软雅黑",
+    "Arial",
+    "sans-serif"
+  ],
+  "languages": {
+    "zh-Hans, zh-CN, zh-SG": {
+      "text": {
+        "before": "Arial",
+        "families": ["Noto Sans CJK SC"]
+      }
+    },
+    "zh-Hant, zh-TW, zh-MO": {
+      "text": {
+        "before": "PingFang SC",
+        "families": ["Noto Sans CJK TC"]
+      }
+    },
+    "zh-HK, zh-Hant-HK": {
+      "text": {
+        "before": "PingFang SC",
+        "families": ["Noto Sans CJK HK"]
+      }
+    },
+    "ja": {
+      "text": {
+        "before": "PingFang SC",
+        "families": ["Noto Sans CJK JP"]
+      }
+    },
+    "ko": {
+      "text": {
+        "before": "PingFang SC",
+        "families": ["Noto Sans CJK KR"]
+      }
+    }
+  }
+}

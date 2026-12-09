@@ -37,7 +37,7 @@ The hook applies guarded native field identity and popup integration. Leave depe
 ## Initialize the application
 
 Continue at **Initialize the application** in the installed Core guide.
-Its example already includes `@uninterface/backend/style.css`.
+Use the typography imports below for this adapter.
 The stylesheet includes Element Plus component styles, the compiled document reset, and opt-in `.dark` variables. It styles document typography, native content and teleported popups. The reset leaves body margins and ships as compiled CSS, so the application can use it without Sass.
 
 Core installs the adapter’s Element Plus integration. Keep the adapter’s component imports and provider as the owners of its views.
@@ -46,9 +46,16 @@ Core installs the adapter’s Element Plus integration. Keep the adapter’s com
 
 ## Typography
 
-See the [default font set](typography.md#default-font-set). Follow
-`docs/guides/typography.md` in the installed Core package to enable it
-or choose a different font set.
+Import this adapter’s native font stack before its backend stylesheet:
+
+```ts
+import '@uninterface/backend/font.css'
+import '@uninterface/backend/style.css'
+```
+
+For CDN or local delivery, use an [optional web font entry](typography.md#default-font-set)
+in place of `font.css`. See the [native font stack](typography.md#native-font-stack)
+for the family order and application override.
 
 ## Check the assembled application
 

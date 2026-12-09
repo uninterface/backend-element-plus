@@ -18,6 +18,40 @@ const openCollectionFooter = createBrowserFixture(
 )
 const uiTest = (page: Page) => createUiTest(page, uiTestAdapter)
 
+const openNativeTypography = createBrowserFixture(
+  build,
+  new URL('./fixtures/native-typography.ts', import.meta.url),
+)
+
+test('native font preset preserves the expected family order', async ({
+  page,
+}) => {
+  await openNativeTypography(page)
+  const root = page.locator('html')
+  const latin = ['Helvetica Neue', 'Helvetica']
+  const chinese = [
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    '微软雅黑',
+  ]
+  const fallback = ['Arial', 'sans-serif']
+  for (const [language, expected] of [
+    ['en', [...latin, ...chinese, ...fallback]],
+    ['zh-Hans', [...latin, ...chinese, 'Noto Sans CJK SC', ...fallback]],
+    ['zh-Hant', [...latin, 'Noto Sans CJK TC', ...chinese, ...fallback]],
+    ['zh-Hant-HK', [...latin, 'Noto Sans CJK HK', ...chinese, ...fallback]],
+  ] as const) {
+    const families = await root.evaluate((element, tag) => {
+      element.setAttribute('lang', tag)
+      return getComputedStyle(element)
+        .fontFamily.split(',')
+        .map((family) => family.replace(/["']/g, '').trim())
+    }, language)
+    expect(families, language).toEqual(expected)
+  }
+})
+
 test('the native choice popup retains single selection', async ({ page }) => {
   await openFixture(page, { scenario: 'segmented-focus' })
   const picker = uiTest(page).select({ name: 'Selection' })

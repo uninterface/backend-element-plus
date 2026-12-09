@@ -4,10 +4,14 @@ import { posix } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import { build } from 'vite'
+import { createUiTypographyCss } from '@uninterface/uninterface/vite'
 
 const root = new URL('../', import.meta.url)
 const source = new URL('src/', root)
 const destination = new URL('dist/package/', root)
+const fontCss = createUiTypographyCss(
+  JSON.parse(await readFile(new URL('font.typography.json', source), 'utf8')),
+)
 const manifest = JSON.parse(await readFile(new URL('package.json', root)))
 const {
   private: sourceOnly,
@@ -126,10 +130,11 @@ for (const path of [
   await cp(new URL(path, root), new URL(path, destination), { recursive: true })
 }
 for (const file of await readdir(source)) {
-  if (file.endsWith('.css')) {
+  if (file.endsWith('.css') && file !== 'font.css') {
     await cp(new URL(file, source), new URL(file, destination))
   }
 }
+await writeFile(new URL('font.css', destination), fontCss)
 await mkdir(new URL('hooks/', destination))
 for (const file of ['vite.mjs', 'vite.d.mts']) {
   await cp(new URL(file, source), new URL(`hooks/${file}`, destination))
