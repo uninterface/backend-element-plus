@@ -23,7 +23,6 @@
     :href="href"
     :aria-current="current ? 'page' : undefined"
     :aria-disabled="disabled || undefined"
-    :tabindex="disabled ? 0 : undefined"
     :class="
       unstyled
         ? 'unstyled-link'

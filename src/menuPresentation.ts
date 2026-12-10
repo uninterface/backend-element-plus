@@ -224,13 +224,14 @@ export function useMenuPresentation(
       if (surface.closest('.el-popper') !== event.target) continue
       // The menu's keyboard and dismissal routes own focus restoration.
       event.preventDefault()
-      // Element Plus 2.14.7 also sends this event through ElTooltip's blur
-      // handler. Its delayed hide survives a change back to visible. Once a
-      // command branch is closing, its controlled state already drives exit.
+      // Element Plus 2.14.7 also forwards this event to ElTooltip's blur
+      // handler, which can hide a controlled popup as focus moves to another
+      // menu surface. Navigation already dismisses through outside focus,
+      // pointer interaction and its keyboard handlers.
       if (
-        !navigation &&
-        key !== undefined &&
-        !nodes.value.some((node) => node.entry.key === key && node.expanded)
+        navigation ||
+        (key !== undefined &&
+          !nodes.value.some((node) => node.entry.key === key && node.expanded))
       )
         event.stopPropagation()
       return

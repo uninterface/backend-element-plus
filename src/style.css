@@ -1638,6 +1638,9 @@ body,
 .element-navbar-links
   > .element-plus-navigation-surface
   > .el-menu--horizontal {
+  /* ElMenu ellipsis is disabled so every root remains directly reachable. */
+  flex-wrap: wrap;
+  min-inline-size: 0;
   height: auto;
   min-height: var(--el-menu-horizontal-height);
   align-self: stretch;

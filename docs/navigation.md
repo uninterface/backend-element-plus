@@ -18,6 +18,7 @@ corresponding Core guide index for application overrides.
 
 ## Vertical navbar
 
-Horizontal navbars use `--el-menu-horizontal-height` as a minimum. Side navbars stack
-groups and use `--el-menu-base-level-padding` on both axes. [Navbar row
+Horizontal navbars use `--el-menu-horizontal-height` as a minimum and wrap
+navigation entries when the offered width is too narrow for a single row.
+Side navbars stack groups and use `--el-menu-base-level-padding` on both axes. [Navbar row
 sizing](customization.md#navbar-row-sizing)
