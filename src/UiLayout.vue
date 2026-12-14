@@ -7,6 +7,7 @@
   import { computed, type CSSProperties } from 'vue'
   import {
     flowSpacerItemStyle,
+    layoutGridTracks,
     flowSpacerLayoutStyle,
     useUiFlowSpacerWrap,
     startEndLayoutItemStyle,
@@ -41,21 +42,7 @@
       }))
   const style = computed<CSSProperties>(() => {
     const b = props.binding
-    // Content rows retain their intrinsic height in a bounded scrollport.
-    // `auto` may shrink toward the allocation wrapper's zero minimum height.
-    const contentTrack = b.direction === 'vertical' ? 'max-content' : 'auto'
-    const shares =
-      b.division === 'content'
-        ? b.items.map(() => contentTrack)
-        : b.division === 'equal'
-          ? b.items.map(() => 'minmax(0, 1fr)')
-          : b.division.map((value, index) =>
-              b.resizeSizes?.[b.items[index]!] !== undefined
-                ? `${b.resizeSizes[b.items[index]!]!}px`
-                : value === 'content'
-                  ? contentTrack
-                  : `minmax(0, ${value}fr)`,
-            )
+    const shares = layoutGridTracks(b)
     const tracks = shares.flatMap((share, index) => {
       if (index === b.items.length - 1) return [share]
       if (boundaryAfter(b.items[index]!))

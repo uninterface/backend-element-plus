@@ -53,3 +53,13 @@ allocation](reviewed-components.md#upload-size-checks) for the package’s size 
 
 Element Plus uses native checkable controls with a description column aligned under the
 first label line. See [checkable field strategies](strategies.md#checkable-control-labels).
+
+## Linear layout sizing
+
+This adapter declares `layout.division.v2` and retains v1. Use a matching Core
+package with the `layoutGridTracks` backend helper. Horizontal scroll rows
+protect the intrinsic minimum of actions while letting messages wrap. Choose
+`preferred` when preserving intrinsic width takes priority over fitting the row.
+Allow scrolling if it overflows. Vertical intrinsic tracks keep their height.
+See the installed Core package's `docs/api/components/UiLayout.md` for the
+allocation rules and the keyed control example in `docs/guides/responsive-layouts.md`.
