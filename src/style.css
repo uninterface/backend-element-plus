@@ -3929,3 +3929,65 @@ body,
 .element-plus-tree-placeholder {
   display: none;
 }
+
+.element-toggle-button.element-button-icon-only {
+  aspect-ratio: 1;
+  padding-inline: 0;
+}
+/* A display-only toggle keeps its native state colors without hover feedback. */
+.element-toggle-button[data-ui-readonly] {
+  pointer-events: none;
+}
+.element-toggle-button.is-active:focus-visible {
+  outline: 2px solid var(--el-color-primary);
+  outline-offset: 2px;
+}
+
+/* Keep joined buttons together with local scrolling at narrow widths. */
+.element-button-group {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.element-button-group > .el-button-group {
+  display: inline-flex;
+  inline-size: max-content;
+  vertical-align: top;
+}
+.element-button-group .el-button-group--vertical > .el-button:first-child {
+  margin-top: 0;
+}
+.element-button-group .el-button-group--vertical > .el-button {
+  width: auto;
+}
+.element-button-group .el-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  z-index: 2;
+}
+/* ElButtonGroup joins physical left/right edges. Mirror them for RTL. */
+.element-button-group:dir(rtl)
+  .el-button-group--horizontal
+  > .el-button:not(:only-child) {
+  margin-right: 0;
+  border-radius: 0;
+}
+.element-button-group:dir(rtl)
+  .el-button-group--horizontal
+  > .el-button:not(:last-child) {
+  margin-left: -1px;
+}
+.element-button-group:dir(rtl)
+  .el-button-group--horizontal
+  > .el-button:first-child {
+  border-start-start-radius: var(--el-border-radius-base);
+  border-end-start-radius: var(--el-border-radius-base);
+}
+.element-button-group:dir(rtl)
+  .el-button-group--horizontal
+  > .el-button:last-child {
+  border-start-end-radius: var(--el-border-radius-base);
+  border-end-end-radius: var(--el-border-radius-base);
+}

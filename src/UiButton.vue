@@ -1,8 +1,10 @@
 <script setup lang="ts">
+  import { UiButtonHost } from '@uninterface/uninterface/backend'
   import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
+  import { buttonType } from './buttonType'
   import { useControlSize } from './controlSize'
   import {
     focusUiTarget,
@@ -34,24 +36,7 @@
       }),
     )
   }
-  const toolkitType = computed(() => {
-    switch (props.color) {
-      case 'secondary':
-        return 'info'
-      case 'primary':
-        return 'primary'
-      case 'success':
-        return 'success'
-      case 'danger':
-        return 'danger'
-      case 'warning':
-        return 'warning'
-      case 'info':
-        return 'info'
-      default:
-        throw new Error(`Unsupported Element Plus theme color: ${props.color}`)
-    }
-  })
+  const toolkitType = computed(() => buttonType(props.color))
   const element = ref<{ $el: HTMLElement }>()
   defineExpose({
     focus: () =>
@@ -90,7 +75,9 @@
   }
 </script>
 <template>
-  <span
+  <UiButtonHost
+    :status="loading ? loadingLabel : ''"
+    status-class="element-visually-hidden element-button-status"
     class="element-button-host"
     :data-ui-button-width="buttonWidth()"
     :data-ui-control-frame="frame?.owner"
@@ -162,12 +149,5 @@
         </span>
       </template>
     </ElButton>
-    <span
-      class="element-visually-hidden element-button-status"
-      role="status"
-      aria-live="polite"
-    >
-      {{ loading ? loadingLabel : '' }}
-    </span>
-  </span>
+  </UiButtonHost>
 </template>
