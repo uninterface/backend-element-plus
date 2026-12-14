@@ -54,6 +54,9 @@ input behavior.
 
 `UiToggleButton` uses ElButton with a default resting surface and a semantic type plus `.is-active` when pressed. A separate keyboard focus ring remains visible. This preserves button semantics and keyboard activation without a checkbox field. Read-only indicators keep their state visible and skip Tab navigation.
 
+On icon-only actions and toggles, the native ElButton loading icon replaces the
+artwork while preserving the button’s dimensions and alignment with adjacent content.
+
 Filled uses native type styling, soft uses native plain, and outline has a transparent
 resting background. Neutral uses default ElButton styling with semantic interaction colors.
 Secondary and info both map to native info. See [notice

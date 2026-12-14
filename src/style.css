@@ -566,18 +566,12 @@
   width: auto;
   height: auto;
 }
+/* Keep the artwork's baseline in flow. Removing a glyph can shift the
+   following line even when ElButton keeps its outer dimensions. */
 .element-button-icon-only.is-loading > span > .element-button-icon {
   visibility: hidden;
 }
-.element-button-icon-only.is-loading
-  > span
-  > .element-button-icon:not(:has([data-ui-icon-sized])) {
-  display: none;
-}
-.element-button-icon-only.is-loading:has(
-    .element-button-icon [data-ui-icon-sized]
-  )
-  > .el-icon.is-loading {
+.element-button-icon-only.is-loading > .el-icon.is-loading {
   position: absolute;
 }
 
