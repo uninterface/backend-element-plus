@@ -160,7 +160,6 @@
     :popper-style="{
       direction,
       padding: 0,
-      width: 'max-content',
       overflow: 'auto',
     }"
     role="group"

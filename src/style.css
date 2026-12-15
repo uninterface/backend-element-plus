@@ -211,6 +211,9 @@
   --el-dropdown-menuItem-hover-fill: var(--el-color-primary-light-9);
   --el-dropdown-menuItem-hover-color: var(--el-color-primary);
   box-sizing: border-box;
+  /* Size each level from its content before Popper chooses a side. An auto
+     width can shrink to the space beside the old anchor during resize. */
+  width: max-content;
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 16px);
   overflow: auto;

@@ -98,7 +98,9 @@ for region behavior and baseline alignment.
 
 ### Navigation
 
-Command branches and horizontal navigation open on click. Horizontal navigation leaves
+Command branches and horizontal navigation open on click. Each command popup sizes to
+its content, up to the viewport width minus 16px. On narrow screens, a submenu can
+open above or below its trigger or overlap its parent. Horizontal navigation leaves
 native ellipsis disabled. Native submenu collision handling provides limited mirroring in
 RTL. See [navigation](navigation.md) for mode-specific behavior.
 
