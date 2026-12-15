@@ -254,6 +254,21 @@
 .element-command-popup .element-command-menu.el-menu .el-sub-menu:focus {
   outline: none;
 }
+/* Disabled commands stay in keyboard navigation. Element Plus 2.14.7 clears
+   their backgrounds, so draw focus inside the row and keep its muted text.
+   https://github.com/element-plus/element-plus/blob/2.14.7/packages/theme-chalk/src/menu.scss#L41-L45 */
+@media (forced-colors: none) {
+  .element-command-popup
+    .element-command-menu.el-menu
+    .el-menu-item.is-disabled:focus-visible,
+  .element-command-popup
+    .element-command-menu.el-menu
+    .el-sub-menu.is-disabled:focus-visible
+    > .el-sub-menu__title {
+    outline: 2px solid var(--el-color-primary);
+    outline-offset: -2px;
+  }
+}
 @media (forced-colors: active) {
   .element-command-popup
     .element-command-menu.el-menu

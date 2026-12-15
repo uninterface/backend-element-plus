@@ -1,6 +1,6 @@
 import '@uninterface/backend/style.css'
 import '@uninterface/uninterface/style.css'
-import { h } from 'vue'
+import { h, ref } from 'vue'
 import {
   createUiEntryControl,
   UiButton,
@@ -42,6 +42,13 @@ const control = createUiEntryControl(
           { key: 'history', label: 'History' },
           {
             kind: 'submenu',
+            key: 'share',
+            label: 'Share',
+            disabled: true,
+            children: [{ key: 'copy', label: 'Copy link' }],
+          },
+          {
+            kind: 'submenu',
             key: 'organize',
             label: 'Organize',
             children: [
@@ -66,16 +73,27 @@ const control = createUiEntryControl(
   },
 )
 
+const activations = ref<string[]>([])
 const app = createUiApplication({
   render: () =>
     h('section', { 'aria-label': 'Menus', style: 'padding: 2rem' }, [
       h(
         UiMenu,
-        { control, mode: 'popup', 'aria-label': 'Record commands' },
+        {
+          control,
+          mode: 'popup',
+          'aria-label': 'Record commands',
+          onActivate: (key: string) => activations.value.push(key),
+        },
         {
           host: ({ buttonTrigger }: UiMenuHostBindings) =>
             h(UiButton, buttonTrigger, () => 'Click to open menu'),
         },
+      ),
+      h(
+        'output',
+        { 'aria-label': 'Activations' },
+        activations.value.join(', '),
       ),
     ]),
 })

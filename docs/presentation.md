@@ -109,6 +109,10 @@ RTL. See [navigation](navigation.md) for mode-specific behavior.
 
 ### Focus
 
+Keyboard navigation can land on a disabled popup command or submenu. An inset
+outline marks focus while the text stays muted. In forced colors the outline uses
+the system highlight color. Enter and Space leave disabled commands inactive.
+
 For a theme outline on custom targets and context-menu hosts, see
 `docs/api/functions/useUiFocusPresentation.md` in the Core package. See [tabs and
 collapsibles](selection-feedback-panels.md#tabs-and-collapsibles) for focus in revealed

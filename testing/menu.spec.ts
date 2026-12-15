@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Locator } from '@playwright/test'
 import { waitForPresentation } from '@uninterface/testing/playwright'
 import { createBrowserFixture } from '@uninterface/testing/fixture-build'
 import { build } from './fixture-build.mjs'
@@ -7,6 +7,97 @@ const openFixture = createBrowserFixture(
   build,
   new URL('./fixtures/command-menu-browser.ts', import.meta.url),
 )
+
+// Compare the same row within one browser run. Focus and aria-disabled alone
+// cannot tell whether the indicator is actually painted inside the popup.
+async function captureDisabledRow(row: Locator) {
+  const capture = () => row.screenshot({ animations: 'disabled' })
+  const idle = await capture()
+  const color = await row.evaluate((node) => getComputedStyle(node).color)
+  return async (focused: boolean) => {
+    await expect(row).toHaveCSS('outline-style', focused ? 'solid' : 'none')
+    if (focused) await expect(row).toHaveCSS('outline-offset', '-2px')
+    await expect(row).toHaveCSS('color', color)
+    const changed = !(await capture()).equals(idle)
+    expect(changed, 'paint inside the disabled row changes with focus').toBe(
+      focused,
+    )
+  }
+}
+
+for (const mode of ['light', 'dark', 'forced colors']) {
+  test(`disabled popup commands show keyboard focus in ${mode}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({
+      colorScheme: mode === 'dark' ? 'dark' : 'light',
+      forcedColors: mode === 'forced colors' ? 'active' : 'none',
+    })
+    await openFixture(page)
+    await page.evaluate((dark) => {
+      document.documentElement.classList.toggle('dark', dark)
+    }, mode === 'dark')
+    const press = (key: string) => page.keyboard.press(key)
+    await page.getByRole('button', { name: 'Click to open menu' }).click()
+    await press('End')
+    const more = page.getByRole('menuitem', {
+      name: 'More actions',
+      exact: true,
+    })
+    await expect(more).toBeFocused()
+    await press('ArrowRight')
+    const branch = page.getByRole('menu', { name: 'More actions', exact: true })
+    const item = (name: string) =>
+      branch.getByRole('menuitem', { name, exact: true })
+    const remove = item('Remove')
+    const share = item('Share')
+    const activations = page.getByRole('status', { name: 'Activations' })
+    await expect(remove).toBeVisible()
+    await press('Home')
+    await expect(item('Archive')).toBeFocused()
+    await waitForPresentation(branch)
+    const checkRemove = await captureDisabledRow(remove)
+    const checkShare = await captureDisabledRow(
+      share.locator(':scope > .el-sub-menu__title'),
+    )
+
+    await press('End')
+    await expect(remove).toBeFocused()
+    await expect(remove).toHaveAttribute('aria-disabled', 'true')
+    await checkRemove(true)
+    await press('ArrowUp')
+    await expect(item('Organize')).toBeFocused()
+    await checkRemove(false)
+    await press('ArrowUp')
+    await expect(share).toBeFocused()
+    await expect(share).toHaveAttribute('aria-disabled', 'true')
+    await checkShare(true)
+    for (const key of ['Enter', 'Space']) {
+      await press(key)
+      await expect(share).toHaveAttribute('aria-expanded', 'false')
+      await expect(share).toBeFocused()
+    }
+    await press('ArrowDown')
+    await expect(item('Organize')).toBeFocused()
+    await checkShare(false)
+    await press('ArrowDown')
+    await expect(remove).toBeFocused()
+    await checkRemove(true)
+
+    for (const key of ['Enter', 'Space']) {
+      await press(key)
+      await expect(activations).toBeEmpty()
+      await expect(branch).toBeVisible()
+      await expect(remove).toBeFocused()
+    }
+    await press('Escape')
+    await expect(branch).toBeHidden()
+    await expect(more).toBeFocused()
+    await press('Home')
+    await press('Enter')
+    await expect(activations).toHaveText('refresh')
+  })
+}
 
 test('Element command menus use compact dropdown density at every depth', async ({
   page,
