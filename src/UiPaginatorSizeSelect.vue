@@ -43,7 +43,7 @@
       :key="option.value"
       :label="option.label"
       :value="option.value"
-      :data-uninterface-key="String(option.value)"
+      :data-ui-option-key="String(option.value)"
     />
   </ElSelect>
 </template>

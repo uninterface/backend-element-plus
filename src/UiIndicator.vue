@@ -13,7 +13,6 @@
   <span
     v-if="placement || marker"
     class="el-badge indicator"
-    data-ui-indicator
     :data-placement="placement"
   >
     <slot name="host" />

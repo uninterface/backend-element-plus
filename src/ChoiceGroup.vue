@@ -43,8 +43,8 @@
       .flatMap((element) => {
         const key =
           element
-            .closest('[data-uninterface-key]')
-            ?.getAttribute('data-uninterface-key') ??
+            .closest('[data-ui-option-key]')
+            ?.getAttribute('data-ui-option-key') ??
           element.getAttribute('value')
         return key === null || key === undefined ? [] : [{ key, element }]
       })
@@ -102,7 +102,7 @@
     :aria-disabled="binding.disabled || undefined"
     :aria-busy="binding.validating || status.pending || undefined"
     :class="uiFocusPresentation.class"
-    data-uninterface-choice-group
+    data-ui-choice-group
     class="element-choice-group"
     @keydown.capture="keydown"
     @focusout="focusout"
@@ -114,7 +114,7 @@
       <div
         v-for="(option, index) in options"
         :key="option.key"
-        :data-uninterface-key="option.key"
+        :data-ui-option-key="option.key"
         class="element-choice"
       >
         <ElCheckbox
@@ -157,7 +157,6 @@
     <div
       v-for="item in retained"
       :key="item.key"
-      data-uninterface-retained
     >
       {{ item.label }}
       <template v-if="unavailableLabel">— {{ unavailableLabel }}</template>
@@ -166,7 +165,7 @@
       :id="`${binding.id}-source-status`"
       role="status"
       :aria-live="status.state === 'error' ? 'off' : undefined"
-      :data-uninterface-source-state="status.state"
+      :data-ui-source-state="status.state"
     >
       {{ status.message }}
     </div>

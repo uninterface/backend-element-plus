@@ -200,7 +200,7 @@
           <ElOption
             v-for="option in group.options"
             :key="option.value"
-            :data-uninterface-key="option.value"
+            :data-ui-option-key="option.value"
             :value="option.value"
             :label="option.label"
             :disabled="!available || option.disabled"
@@ -224,7 +224,7 @@
           <ElOption
             v-for="option in group.options"
             :key="option.value"
-            :data-uninterface-key="option.value"
+            :data-ui-option-key="option.value"
             :value="option.value"
             :label="option.label"
             :disabled="!available || option.disabled"
@@ -255,7 +255,7 @@
     </span>
     <span
       :id="`${binding.id}-source-status`"
-      :data-uninterface-source-state="status.state"
+      :data-ui-source-state="status.state"
       class="element-visually-hidden element-select-status"
       role="status"
       :aria-live="status.state === 'error' ? 'off' : undefined"

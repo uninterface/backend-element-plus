@@ -57,7 +57,7 @@
       if (index < 0) continue
       target.element
         .closest('label')
-        ?.setAttribute('data-uninterface-key', target.key)
+        ?.setAttribute('data-ui-option-key', target.key)
       target.element.id = `${props.binding.id}-option-${index}`
       target.element.setAttribute('aria-label', props.options[index].label)
       const descriptions = optionDescription(index)
@@ -96,8 +96,8 @@
     :aria-disabled="binding.disabled || undefined"
     :aria-busy="binding.validating || status.pending || undefined"
     :class="uiFocusPresentation.class"
-    data-uninterface-segmented-select
-    data-uninterface-choice-group
+    data-ui-segmented-select
+    data-ui-choice-group
     class="element-choice-group"
     @keydown.capture="keydown"
     @focusout="focusout"
@@ -145,7 +145,6 @@
     <div
       v-for="item in retained"
       :key="item.key"
-      data-uninterface-retained
     >
       {{ item.label }}
       <template v-if="unavailableLabel">— {{ unavailableLabel }}</template>
@@ -154,7 +153,7 @@
       :id="`${binding.id}-source-status`"
       role="status"
       :aria-live="status.state === 'error' ? 'off' : undefined"
-      :data-uninterface-source-state="status.state"
+      :data-ui-source-state="status.state"
     >
       {{ status.message }}
     </div>
