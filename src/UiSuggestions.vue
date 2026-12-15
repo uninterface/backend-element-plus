@@ -12,16 +12,8 @@
     useUiSuggestionsView(props)
   const portal = useUiOverlayTarget()
   import { computed } from 'vue'
-  // Give Popper the editor geometry without letting its virtual trigger
-  // replace the combobox's listbox attributes on the input.
-  const reference = computed(() => {
-    const editor = anchor.value
-    if (editor)
-      return {
-        getBoundingClientRect: () => editor.getBoundingClientRect(),
-        contextElement: editor,
-      }
-  })
+  import { virtualReference } from './virtualReference'
+  const reference = computed(() => virtualReference(anchor.value))
   import { ElPopover, ElScrollbar } from 'element-plus'
   import { useUiZPopup } from '@uninterface/uninterface/backend'
   import { popupTarget } from './zOrder'

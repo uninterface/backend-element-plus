@@ -8,16 +8,12 @@
     type UiTooltipViewProps,
   } from '@uninterface/uninterface/backend'
   const props = defineProps<UiTooltipViewProps>()
-  const {
-    anchor,
-    surface,
-    trigger,
-    surfaceEvents,
-    visible,
-    describe,
-    placement,
-  } = useUiTooltipView(props)
+  const { anchor, surface, trigger, surfaceEvents, visible, placement } =
+    useUiTooltipView(props)
   const portal = useUiOverlayTarget()
+  import { computed } from 'vue'
+  import { virtualReference } from './virtualReference'
+  const reference = computed(() => virtualReference(anchor.value))
   import { ElTooltip } from 'element-plus'
   import { useUiZPopup } from '@uninterface/uninterface/backend'
   import { popupTarget } from './zOrder'
@@ -33,7 +29,7 @@
   />
   <ElTooltip
     v-if="anchor"
-    :virtual-ref="anchor"
+    :virtual-ref="reference"
     virtual-triggering
     :visible="visible"
     :disabled="disabled"
