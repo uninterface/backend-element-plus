@@ -7,12 +7,13 @@
     useUiChoiceGroupView,
     useUiFieldFailure,
   } from '@uninterface/uninterface/backend'
-  import type { UiChoiceGroupViewProps } from '@uninterface/uninterface/backend'
+  import type { UiSegmentedSelectViewProps } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   import { useFieldPresentation } from './fieldPresentation'
+  import { buttonType } from './buttonType'
   import { ElSegmented } from 'element-plus'
   defineOptions({ inheritAttrs: false })
-  const props = defineProps<UiChoiceGroupViewProps>()
+  const props = defineProps<UiSegmentedSelectViewProps>()
   const emit = defineEmits<{ choose: [key: string]; blur: [] }>()
   const root = ref<HTMLElement>()
   const size = useControlSize('UiSegmentedSelect')
@@ -28,9 +29,18 @@
         .filter(Boolean)
         .join(' ') || undefined,
   )
-  const selected = computed(
-    () => props.options.find((option) => option.selected)?.key,
+  const selected = computed(() =>
+    props.options.find((option) => option.selected),
   )
+  // ElSegmented moves one indicator between the radios, including disabled ones.
+  const indicator = computed(() => {
+    if (!selected.value) return
+    const token = `--el-color-${buttonType(selected.value.color)}`
+    return {
+      '--el-segmented-item-selected-bg-color': `var(${token})`,
+      '--el-segmented-item-selected-disabled-bg-color': `var(${token}-light-5)`,
+    }
+  })
   function targets() {
     return Array.from(
       root.value?.querySelectorAll<HTMLInputElement>('input[type=radio]') ?? [],
@@ -55,9 +65,12 @@
         (option) => option.key === target.key,
       )
       if (index < 0) continue
-      target.element
-        .closest('label')
-        ?.setAttribute('data-ui-option-key', target.key)
+      const label = target.element.closest('label')
+      label?.setAttribute('data-ui-option-key', target.key)
+      label?.style.setProperty(
+        '--el-segmented-item-hover-bg-color',
+        `var(--el-color-${buttonType(props.options[index].color)}-light-9)`,
+      )
       target.element.id = `${props.binding.id}-option-${index}`
       target.element.setAttribute('aria-label', props.options[index].label)
       const descriptions = optionDescription(index)
@@ -111,7 +124,7 @@
         :aria-required="binding.required || undefined"
         :aria-describedby="describedBy"
         :aria-invalid="binding.invalid || undefined"
-        :model-value="selected === undefined ? undefined : `choice:${selected}`"
+        :model-value="selected ? `choice:${selected.key}` : undefined"
         :options="
           options.map((option, index) => ({
             value: `choice:${option.key}`,
@@ -127,6 +140,7 @@
         block
         :validate-event="false"
         :class="{ 'segmented-invalid': failure }"
+        :style="indicator"
         @update:model-value="
           typeof $event === 'string' && emit('choose', $event.slice(7))
         "
@@ -230,5 +244,22 @@
   }
   small {
     display: block;
+  }
+  @media (forced-colors: active) {
+    /* The moving fill can disappear. Mark the checked label inside the
+       indicator's focus ring, including when the option is disabled.
+       https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+    :deep(.el-segmented__item.is-selected) {
+      outline: 2px solid Highlight;
+      outline-offset: -5px;
+    }
+    /* Keep the text backdrop clear of the inset outline. Reserve the same
+       space on every compact segment so selection cannot resize the row. */
+    :deep(.el-segmented--small .el-segmented--horizontal .el-segmented__item) {
+      padding-block: 5px;
+    }
+    :deep(.el-segmented__item.is-disabled) {
+      color: GrayText;
+    }
   }
 </style>
