@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import TableCheckbox from './TableCheckbox.vue'
   import FilterButton from './TableFilterButton.vue'
   import AddRow from './TableAddRow.vue'
   import { useUiZView } from '@uninterface/uninterface/backend'
@@ -10,6 +11,7 @@
   import LoadingRegion from './UiLoadingRegion.vue'
   import {
     h,
+    toRaw,
     useSlots,
     computed,
     onMounted,
@@ -23,7 +25,7 @@
   import {
     ElTable,
     ElTableColumn,
-    ElCheckbox,
+    ElRadio,
     type TableInstance,
   } from 'element-plus'
   import {
@@ -270,7 +272,15 @@
     )
       resizeTargets.value = nextResizeTargets
     const elements = [...table.querySelectorAll('tbody tr')]
-    props.rows.forEach((row, index) => rowRef(row.key, elements[index] ?? null))
+    props.rows.forEach((row, index) => {
+      const element = elements[index]
+      if (element) {
+        element.setAttribute('data-ui-collection-row', '')
+        if (row.context.current) element.setAttribute('aria-current', 'true')
+        else element.removeAttribute('aria-current')
+      }
+      rowRef(row.key, element ?? null)
+    })
   }
   watchPostEffect(sync)
   onMounted(sync)
@@ -337,27 +347,53 @@
             :resizable="false"
           >
             <template #header>
-              <ElCheckbox
+              <TableCheckbox
                 v-if="selection === 'multiple'"
                 :aria-label="selectPageLabel"
                 :model-value="pageSelected"
                 :indeterminate="pageMixed"
                 :disabled="!canSelectPage"
                 :validate-event="false"
-                @update:model-value="selectPage($event === true)"
+                @update:model-value="selectPage($event)"
               />
-              <span v-else>{{ selectPageLabel }}</span>
+              <span
+                v-else
+                class="element-visually-hidden"
+              >
+                {{ selectionLabel }}
+              </span>
             </template>
             <template #default="{ row }">
-              <ElCheckbox
-                v-if="row?.context"
-                :aria-label="row.selectLabel"
+              <ElRadio
+                v-if="row?.radio"
+                class="element-collection-radio"
+                :value="true"
                 :model-value="row.context.selected"
-                :disabled="!row.context.selectable"
-                :validate-event="false"
-                @update:model-value="
-                  row.context.requestSelected($event === true)
+                :aria-busy="row.context.selectionPending || undefined"
+                :disabled="
+                  row.context.selectionPending || !row.context.selectable
                 "
+                @update:model-value="row.context.requestSelected(true)"
+              >
+                <span class="element-visually-hidden">
+                  {{ row.selectLabel }}
+                </span>
+              </ElRadio>
+              <TableCheckbox
+                v-if="row?.context && !row.radio"
+                :aria-label="row.selectLabel"
+                :aria-busy="row.context.selectionPending || undefined"
+                :model-value="
+                  row.context.checkState
+                    ? row.context.checkState === 'checked'
+                    : row.context.selected
+                "
+                :indeterminate="row.context.checkState === 'mixed'"
+                :disabled="
+                  row.context.selectionPending || !row.context.selectable
+                "
+                :validate-event="false"
+                @update:model-value="row.context.requestSelected($event)"
               />
             </template>
           </ElTableColumn>
@@ -440,9 +476,11 @@
                 class="element-table-cell-content"
                 :style="sizing.contentStyle(column.key)"
               >
+                <!-- ElTable proxies its store. Return Core's row to preserve
+                     business item identity and nested field refs. -->
                 <slot
                   name="cell"
-                  :row="row"
+                  :row="toRaw(row)"
                   :column="column"
                 />
               </div>

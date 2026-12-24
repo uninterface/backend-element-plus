@@ -113,9 +113,12 @@ export const uiTestAdapter: UiTestAdapter = {
   checkbox: (control) => control.locator('xpath=ancestor::label[1]'),
   treeCheckbox(row) {
     const label = row.locator(':scope > .el-tree-node__content > .el-checkbox')
+    const single = row.locator(
+      ':scope > .el-tree-node__content > [data-ui-tree-key] > input[type="checkbox"]',
+    )
     return {
-      control: label.locator('input[type="checkbox"]'),
-      target: label.locator('.el-checkbox__inner'),
+      control: label.locator('input[type="checkbox"]').or(single),
+      target: label.locator('.el-checkbox__inner').or(single),
     }
   },
   treeDisclosure: (row) =>

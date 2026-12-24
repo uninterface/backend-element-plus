@@ -3899,34 +3899,116 @@ body,
   > .el-tree-node__expand-icon {
   cursor: default;
 }
-.element-plus-tree .ui-tree-content {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
-  flex: 1 1 auto;
-  min-inline-size: 0;
+.element-plus-tree .el-tree-node__content {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: center;
+  height: auto;
+  min-height: var(--el-tree-node-content-height);
 }
-.element-plus-tree .ui-tree-label {
+/* ElTree sets physical padding-left inline. In RTL indent the native
+   child groups from the start and keep trailing actions on a shared edge. */
+.element-plus-tree:dir(rtl) .el-tree-node__content {
+  padding-left: 0 !important;
+}
+.element-plus-tree:dir(rtl) .el-tree-node__children {
+  padding-inline-start: var(--element-tree-indent);
+}
+.element-plus-tree:dir(rtl) .el-tree-node__expand-icon:not(.expanded) svg {
+  transform: scaleX(-1);
+}
+.element-plus-tree:dir(rtl) .el-tree-node__content > .el-checkbox {
+  margin-inline: 0 8px;
+}
+.element-plus-tree .el-tree-node__content > .el-checkbox,
+.element-plus-tree .el-radio[data-ui-tree-check] {
+  height: var(--el-tree-node-content-height);
+}
+/* Only the glyph takes space. Keep its transparent input over the glyph. */
+:is(.element-collection-radio, .element-plus-tree [data-ui-tree-check])
+  .el-radio__label {
+  padding: 0;
+}
+:is(.element-collection-radio, .element-plus-tree [data-ui-tree-check])
+  .el-radio__original {
+  z-index: 1;
+  cursor: inherit;
+}
+.element-plus-tree [data-ui-tree-check],
+.element-plus-tree-icon {
+  margin-inline: 0 0.5em;
+}
+.element-plus-tree .element-plus-tree-content {
+  display: contents;
+}
+.element-plus-tree-line {
+  grid-column: 4;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 0.5em;
+}
+.element-plus-tree [data-ui-tree-controls='description'] {
+  grid-column: 4;
+  grid-row: 2;
+  padding-block: 0.2em 0.4em;
+  font-size: 0.9em;
+  display: block;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.element-plus-tree [data-ui-tree-field-label] {
+  color: var(--el-text-color-secondary);
+}
+.element-plus-tree [data-ui-tree-controls='actions'] {
+  display: inline-flex;
+  padding-block: 0.125rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25em;
+  flex: none;
+}
+.element-plus-tree [data-ui-tree-controls='actions']:empty {
+  display: none;
+}
+.element-plus-tree button[data-ui-tree-details] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  color: inherit;
+}
+.element-plus-tree [data-ui-tree-primary] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.element-plus-tree .element-plus-tree-label {
   flex: 1 1 auto;
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.element-plus-tree .ui-tree-end {
+.element-plus-tree .element-plus-tree-end {
   flex: none;
   margin-inline-start: auto;
   text-align: end;
   white-space: nowrap;
 }
-.element-plus-tree .ui-tree-end:empty {
+.element-plus-tree .element-plus-tree-end:empty {
   display: none;
 }
-.element-plus-tree .ui-tree-icon {
+.element-plus-tree .element-plus-tree-icon {
   flex: none;
   align-self: center;
 }
-.element-plus-tree .ui-tree-status {
+.element-plus-tree .element-plus-tree-status {
   margin-block-end: 0.5em;
 }
 /* UiTree presents root feedback outside the tree role. */
@@ -4002,4 +4084,32 @@ body,
   > .el-button:last-child {
   border-start-end-radius: var(--el-border-radius-base);
   border-end-end-radius: var(--el-border-radius-base);
+}
+
+.element-plus-tree-cell {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding-inline-start: min(calc(var(--element-plus-tree-level) * 16px), 40%);
+  overflow-wrap: anywhere;
+}
+.element-plus-tree-cell
+  > :is(.el-table__expand-icon, .element-plus-tree-branch-space) {
+  flex: 0 0 24px;
+  block-size: 24px;
+}
+.element-plus-tree-cell:dir(rtl)
+  .el-table__expand-icon[aria-expanded='false']
+  svg {
+  transform: scaleX(-1);
+}
+
+.element-plus-tree-cell[aria-current],
+.element-plus-tree [data-ui-tree-primary][aria-current] {
+  text-decoration: underline double;
+  text-underline-offset: 0.2em;
+}
+[data-ui-collection-row][aria-current='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
 }

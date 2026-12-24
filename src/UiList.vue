@@ -56,6 +56,8 @@
         <li
           v-for="row in rows"
           :key="row.key"
+          data-ui-collection-row
+          :aria-current="row.context.current || undefined"
           :ref="(element) => rowRef(row.key, element)"
           :data-selectable="selection !== 'none' || undefined"
         >
@@ -63,10 +65,29 @@
             v-if="selection !== 'none'"
             class="element-list-selection"
           >
-            <ElCheckbox
+            <input
+              v-if="row?.radio"
+              type="radio"
               :aria-label="row.selectLabel"
-              :model-value="row.context.selected"
-              :disabled="!row.context.selectable"
+              :checked="row.context.selected"
+              :disabled="
+                row.context.selectionPending || !row.context.selectable
+              "
+              @change="row.context.requestSelected(true)"
+            />
+            <ElCheckbox
+              v-else
+              :aria-label="row.selectLabel"
+              :aria-busy="row.context.selectionPending || undefined"
+              :model-value="
+                row.context.checkState
+                  ? row.context.checkState === 'checked'
+                  : row.context.selected
+              "
+              :indeterminate="row.context.checkState === 'mixed'"
+              :disabled="
+                row.context.selectionPending || !row.context.selectable
+              "
               @update:model-value="row.context.requestSelected($event === true)"
             />
           </div>

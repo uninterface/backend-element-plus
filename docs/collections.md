@@ -4,6 +4,12 @@ This page describes native presentation and integration limits. For supported li
 capabilities, see the [manifest](../capabilities.json). Column geometry and creation-row
 placement are in [table columns](table-columns.md).
 
+This adapter provides `list.view.v3`, `table.view.v3` and `collection.view.v3`.
+Flat lists, tables and cards default to checkboxes for Single selection.
+Use `single-selection-indicator="radio"` to retain the choice on a repeat
+press. A separate Single table selection column has a visually hidden
+heading. Only Multiple offers a bulk checkbox.
+
 <a id="business-summaries-and-action-variants"></a>
 
 ## Shared collection presentation
@@ -113,10 +119,11 @@ because the native footer renderer exposes no per-cell span hook.
 
 ## Server rendering and hydration
 
-With the Element Plus backend, `UiTable` and `UiCollectionView` in table
-mode omit column headers, record cells and editors, summary values, and the table’s
-accessible name from the initial server HTML. The browser creates this content after
-mounting.
+The Element Plus backend does not support server rendering of table content for
+`UiTable` or `UiCollectionView` in table mode. Native `ElTableColumn` components
+register their columns when they mount in the browser. The initial server HTML
+omits column headers, record cells and editors, summary values, and the table’s
+accessible name. The browser creates the content and applies the name after mounting.
 
 If your SSR application can defer table content until JavaScript runs, use a client-only
 boundary. Render the same placeholder on the server and during initial hydration, then mount
@@ -126,3 +133,32 @@ application supplies the placeholder.
 <a id="editable-collection-focus"></a>
 
 See Core’s `docs/guides/collection-editors.md` for editable collection focus.
+
+## Hierarchical collections
+
+Use a Core tree binding with `UiTree`, `UiTreeTable` or `UiTreeCollectionView`.
+This adapter provides `tree.inline.v2`, `tree.table.v1` and `tree.collection.v1`.
+A tree table renders Core's visible rows in a table with a disclosure button
+in the hierarchy cell. Tab reaches controls in document order. On the inline
+tree use the arrow keys to browse, Space to select and Enter to invoke the
+label. A separate disclosure remains available when the label activates a
+business action. Use the actions slot for interactive commands.
+
+ElTree rows grow to contain descriptions and editors. ElTable keeps the
+leading selection column. The hierarchy cell uses the table's ArrowRight
+and Loading icons even when another data column comes first. Core supplies
+the visible sequence so an empty or failed lazy read can still be retried
+without a second child cache.
+
+Single selection uses ElRadio in ElTree and ElTable. The tree item keeps
+keyboard focus and exposes its selected state.
+Use `single-selection-indicator="checkbox"` to allow clearing a single
+choice by pressing it again. Flat lists and tables default to checkboxes.
+
+Expansion, loading and selection follow the shared control. Supply one
+hierarchy column, or designate a hierarchy field in the collection view.
+The collection view falls back to its title field. The other layouts are
+`tree`, `tree-inline`, `tree-popover` and `tree-modal`. A change of layout
+can unmount an editor. Keep drafts in the business component by record key.
+Tree pagination is outside this API. For flat cursor pages the existing
+paginator borrows the routes computed by Core's `list.control.v2`.

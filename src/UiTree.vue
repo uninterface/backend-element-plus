@@ -7,8 +7,8 @@
     type UiTreeViewSlots,
     type UiTreeViewNode,
   } from '@uninterface/uninterface/backend'
-  import { ElTree, type TreeNodeData } from 'element-plus'
-  import { computed, nextTick, ref, watchEffect } from 'vue'
+  import { ElRadio, ElTree, type TreeNodeData } from 'element-plus'
+  import { computed, markRaw, nextTick, ref, watchEffect } from 'vue'
   import { useControlSizePresentation } from './controlSize'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<{ binding: UiTreeViewBinding<T> }>()
@@ -22,6 +22,7 @@
     focusIn,
     focusOut,
     click,
+    check,
     keydown,
     syncTabStops,
     statusId,
@@ -53,23 +54,27 @@
         : undefined,
     }))
   }
-  const items = computed(() => convert(props.binding.nodes))
-  const checked = computed(() => {
-    const keys: string[] = []
-    function visit(entries: readonly UiTreeViewNode<T>[]) {
-      for (const entry of entries) {
-        if (entry.context.selected) keys.push(nativeKey(entry.context.key))
-        visit(entry.children)
-      }
-    }
-    visit(props.binding.nodes)
-    return keys
-  })
+  // ElRadio forwards tabindex to its label. Only the tree item is a tab stop.
+  const vTreeRadio = {
+    mounted(label: HTMLElement) {
+      const input = label.querySelector('input')
+      if (input) input.tabIndex = -1
+    },
+  }
+  const radio = computed(
+    () =>
+      props.binding.selection === 'single' &&
+      props.binding.singleSelectionIndicator === 'radio',
+  )
+  // ElTree watches data deeply and rebuilds its nodes on draft edits.
+  // Core replaces this projection for tree changes. Keep the adapter's
+  // snapshot opaque to that watcher without marking business items raw.
+  const items = computed(() => markRaw(convert(props.binding.nodes)))
   function syncSelection(tree: InstanceType<typeof ElTree>) {
-    if (props.binding.selection === 'single') {
-      tree.setCurrentKey(checked.value[0] ?? null, false)
-      return
-    }
+    // ElTree also changes its current node on click. Only the owner sets current.
+    const current = props.binding.visible.find((node) => node.context.current)
+    const key = current ? nativeKey(current.context.key) : null
+    if (tree.getCurrentKey() !== key) tree.setCurrentKey(key, false)
     // Keep strict native checking so the shared hierarchy owns lazy cascades.
     function apply(entries: Entry[]) {
       for (const entry of entries) {
@@ -130,14 +135,14 @@
   >
     <div
       v-if="binding.empty"
-      class="ui-tree-empty"
+      class="element-plus-tree-empty"
     >
       <slot name="empty" />
     </div>
     <div
       v-for="status in feedback"
       :key="status.key ?? ''"
-      class="ui-tree-status"
+      class="element-plus-tree-status"
     >
       <slot
         name="feedback"
@@ -163,8 +168,9 @@
       check-strictly
       :expand-on-click-node="false"
       :check-on-click-leaf="false"
-      :highlight-current="binding.selection === 'single'"
-      :show-checkbox="binding.selection === 'multiple'"
+      highlight-current
+      :show-checkbox="binding.selection !== 'none' && !radio"
+      :style="{ '--element-tree-indent': ($attrs.indent ?? 18) + 'px' }"
       @node-expand="(data) => expand(data, true)"
       @node-collapse="(data) => expand(data, false)"
       @node-click="(data) => handleAction(data, binding.activate)"
@@ -174,12 +180,29 @@
         <template v-if="data.node">
           <span
             :data-ui-tree-key="data.node.context.key"
-            class="ui-tree-content"
+            class="element-plus-tree-content"
           >
+            <ElRadio
+              v-if="radio"
+              v-tree-radio
+              data-ui-tree-check
+              aria-hidden="true"
+              :value="true"
+              :model-value="data.node.context.selected"
+              :disabled="
+                !data.node.context.selectable ||
+                binding.readonly ||
+                data.node.context.disabled
+              "
+              @mousedown.prevent
+              @click.stop
+              @update:model-value="check(data.node.context.key)"
+            />
+
             <span
               v-if="$slots.icon"
               aria-hidden="true"
-              class="ui-tree-icon"
+              class="element-plus-tree-icon"
             >
               <slot
                 name="icon"
@@ -187,30 +210,42 @@
                 :context="data.node.context"
               />
             </span>
-            <span class="ui-tree-label">
+            <span class="element-plus-tree-line">
+              <span class="element-plus-tree-label">
+                <slot
+                  :item="data.node.item"
+                  :context="data.node.context"
+                >
+                  {{ data.node.context.label }}
+                </slot>
+              </span>
               <slot
-                :item="data.node.item"
-                :context="data.node.context"
+                v-if="data.node.loading"
+                name="loading"
+                :id="statusId(data.node.context.key)"
+              />
+              <span
+                v-if="$slots.end"
+                :id="uid + '-end-' + encodeURIComponent(data.node.context.key)"
+                class="element-plus-tree-end"
               >
-                {{ data.node.context.label }}
-              </slot>
-            </span>
-            <slot
-              v-if="data.node.loading"
-              name="loading"
-              :id="statusId(data.node.context.key)"
-            />
-            <span
-              v-if="$slots.end"
-              :id="uid + '-end-' + encodeURIComponent(data.node.context.key)"
-              class="ui-tree-end"
-            >
+                <slot
+                  name="end"
+                  :item="data.node.item"
+                  :context="data.node.context"
+                />
+              </span>
               <slot
-                name="end"
+                name="actions"
                 :item="data.node.item"
                 :context="data.node.context"
               />
             </span>
+            <slot
+              name="description"
+              :item="data.node.item"
+              :context="data.node.context"
+            />
           </span>
         </template>
       </template>
