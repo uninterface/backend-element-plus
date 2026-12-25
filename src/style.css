@@ -4102,7 +4102,8 @@ body,
   display: flex;
   align-items: center;
   gap: 0;
-  padding-inline-start: min(calc(var(--element-plus-tree-level) * 16px), 40%);
+  /* Match ElTree's default indentation across both presentations. */
+  padding-inline-start: min(calc(var(--element-plus-tree-level) * 18px), 40%);
   overflow-wrap: anywhere;
 }
 .element-plus-tree-cell
