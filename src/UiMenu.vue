@@ -18,6 +18,7 @@
   }>()
   const { host, id, anchor, point, hostBindings, activated, close } =
     useUiMenuView(() => props.binding, emit, {
+      recordMenuExclude: '.el-tree-node__expand-icon,.el-checkbox',
       contextTriggerClass: uiFocusPresentation.class,
       nativeInteraction: () => true,
     })

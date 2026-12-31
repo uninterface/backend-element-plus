@@ -472,6 +472,7 @@
             <template #default="{ row }">
               <div
                 v-if="row?.context"
+                :data-ui-menu-field="column.menuField"
                 :ref="sizing.contentRef(column.key, row.key)"
                 class="element-table-cell-content"
                 :style="sizing.contentStyle(column.key)"

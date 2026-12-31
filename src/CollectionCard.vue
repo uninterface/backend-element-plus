@@ -50,6 +50,7 @@
       <div
         v-for="field in inPlace('leading')"
         :key="field.key"
+        :data-ui-menu-field="field.key"
         v-ui-z-part="field.z"
       >
         <slot
@@ -62,6 +63,7 @@
       <div
         v-for="field in inPlace('title')"
         :key="field.key"
+        :data-ui-menu-field="field.key"
         v-ui-z-part="field.z"
       >
         <slot
@@ -80,6 +82,7 @@
       <div
         v-for="field in inPlace('header-end')"
         :key="field.key"
+        :data-ui-menu-field="field.key"
         v-ui-z-part="field.z"
       >
         <slot
@@ -90,6 +93,7 @@
       <div
         v-for="field in !hasMedia ? inPlace('overlay-end') : []"
         :key="field.key"
+        :data-ui-menu-field="field.key"
         v-ui-z-part="field.z"
       >
         <slot
@@ -110,6 +114,7 @@
       <div
         v-for="field in inPlace('media')"
         :key="field.key"
+        :data-ui-menu-field="field.key"
         v-ui-z-part="field.z"
       >
         <slot
@@ -124,6 +129,7 @@
         <div
           v-for="field in inPlace('overlay-end')"
           :key="field.key"
+          :data-ui-menu-field="field.key"
           v-ui-z-part="field.z"
         >
           <slot
@@ -140,6 +146,7 @@
       <div
         v-for="field in inPlace('body')"
         :key="field.key"
+        :data-ui-menu-field="field.key"
         v-ui-z-part="field.z"
       >
         <dt>{{ field.label }}</dt>
